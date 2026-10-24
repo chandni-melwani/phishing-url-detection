@@ -41,7 +41,10 @@ A complete footer survey across all 77 Parquet shards was executed:
 - **Total Remote Dataset Size:** 36,576,373,578 bytes (~34.06 GB)
 - **Compressed HTML Column Total:** 36,527,401,152 bytes (~34.02 GB, 99.87% of remote bytes)
 - **Approved Columns Total (`url`, `label`, `date`):** 21,215,051 bytes (~20.23 MB)
-- **Incidental Transfer:** In shard 0, a 63.8 KB incidental overlap occurred due to PyArrow's 64 KB trailing footer prefetch. Per the amended AGENTS.md §2 rule (<= 1 MB per shard permitted for metadata), zero HTML column contents were decoded, cached, or retained.
+- **Incidental Transfer & Verification Status:** 
+  - *Footer Survey Bound (VERIFIED):* Total wire transfer per shard in the footer survey ranged from 1,628 to 5,273 bytes (157,935 bytes total across all 77 shards). Because the entire request for any shard was at most 5,273 bytes, incidental HTML overlap during the survey was mathematically bounded below 5,273 bytes ($\ll 1$ MB).
+  - *Shard 0 Feasibility (MEASURED):* Exactly 63,875 bytes incidental overlap in 64 KB footer prefetch; zero HTML decoded/cached.
+  - *Full Acquisition Bulk Download (LIMITATION / NOT INSTRUMENTED):* During Phase 3 dataset acquisition (`scripts/acquire_datasets.py`), PyArrow read approved column chunks via `fsspec` without byte-range wire logging. Wire-level overlap for shards 1–76 was not instrumented during bulk download, though all non-approved columns (including HTML) were excluded from decoded/saved Parquet. Zero HTML bytes were decoded, cached, or retained.
 
 ---
 
@@ -126,8 +129,9 @@ Full breakdown from `results/tables/temporal_phreshphish.csv`:
 ## 7. Diagnostics on `A_diag_subset` (Quarantined)
 
 `A_diag_subset` was constructed strictly from eligible Source A rows (excluding publisher test split, taking the oldest 60% sorted by `date` ascending and `url` ascending):
-- **Rows:** 298,953 URLs (covers 2024-07-02 through 2024-10-18).
+- **Rows:** 298,953 URLs (covers 2024-07-02 through 2024-11-04).
 - **Class Balance:** 41.46% phishing (123,950 phish, 175,003 benign).
+  - *Composition Note:* Encompasses all 296,637 rows from July through October 2024 (including all 175,003 benign rows in publisher train), plus exactly 2,316 phishing rows drawn chronologically from early November 2024 (where prevalence is 100%) to complete the 60% allocation of publisher train.
 
 ### 7.1 Scheme and `www` Diagnostics
 | Class | Total URLs | Has Scheme % | HTTPS % | WWW Prefix % |
@@ -160,4 +164,4 @@ Based on the monthly temporal distribution:
   - **E2 Train Period:** Oldest 9 months: `2024-07` through `2025-03` (~350,000 rows).
   - **E2 Validation Period:** Next 4 months: `2025-04` through `2025-08` (~127,000 rows across 2025-04, 2025-06, 2025-07, 2025-08).
   - **E2 Test Period:** Newest 4 months: `2025-09` through `2025-12` (~180,000 rows).
-  - *Validation against `A_diag_subset`:* `A_diag_subset` covers `2024-07` through `2024-10-18`, which lies **100% inside the proposed E2 Train Period**, guaranteeing zero diagnostic leakage into E2 validation or E2 test periods.
+  - *Validation against `A_diag_subset`:* `A_diag_subset` covers `2024-07-02` through `2024-11-04`, which lies **100% inside the proposed E2 Train Period** (`2024-07` through `2025-03`), guaranteeing zero diagnostic leakage into E2 validation or E2 test periods.

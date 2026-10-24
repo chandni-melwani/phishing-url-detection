@@ -1,0 +1,34 @@
+{
+  "partition": "B_dev (Source B Development Partition)",
+  "total_rows": 167239,
+  "phishing_count": 72933,
+  "benign_count": 94306,
+  "phishing_prevalence": 0.4361,
+  "domain_group_quantiles": {
+    "p50": 1.0,
+    "p90": 1.0,
+    "p95": 1.0,
+    "p99": 3.0,
+    "max": 5662,
+    "total_unique_domains": 122716
+  },
+  "scheme_and_www_diagnostics": {
+    "benign": {
+      "total_urls": 94306,
+      "has_scheme_pct": 100.0,
+      "is_https_pct": 100.0,
+      "has_www_pct": 100.0
+    },
+    "phishing": {
+      "total_urls": 72933,
+      "has_scheme_pct": 100.0,
+      "is_https_pct": 52.35,
+      "has_www_pct": 38.67
+    }
+  },
+  "shortcut_check": {
+    "url_length_roc_auc": 0.7335,
+    "trivial_separable": false,
+    "majority_baseline_roc_auc": 0.5
+  }
+}

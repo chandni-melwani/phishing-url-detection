@@ -1,0 +1,156 @@
+{
+  "e1_train": {
+    "file": "e1_train.parquet",
+    "role": "dev_train",
+    "total_rows": 472991,
+    "phishing_count": 225822,
+    "benign_count": 247169,
+    "phishing_prevalence": 0.4774,
+    "unique_registered_domains": 130361,
+    "file_size_bytes": 29561981,
+    "sha256": "d4b92f338fc0c54060754af4ea77e79453d8a8184b22001bf4e06d0ce4464f2d"
+  },
+  "e1_val": {
+    "file": "e1_val.parquet",
+    "role": "dev_val",
+    "total_rows": 97269,
+    "phishing_count": 36868,
+    "benign_count": 60401,
+    "phishing_prevalence": 0.379,
+    "unique_registered_domains": 27935,
+    "file_size_bytes": 6416390,
+    "sha256": "f8c7849e05f80027ece3c9cf1ae7491eecc0aec42a79bc470be2be4f49dae54b"
+  },
+  "e1_test": {
+    "file": "held_out_e1_test.parquet",
+    "role": "held_out_test",
+    "total_rows": 84829,
+    "phishing_count": 24541,
+    "benign_count": 60288,
+    "phishing_prevalence": 0.2893,
+    "unique_registered_domains": 27935,
+    "file_size_bytes": 5770258,
+    "sha256": "abe8176f4d7e3b2f5d976f44e5cd361fb12d5e706c62a9fb9d8f95129a3f4603"
+  },
+  "e2_train": {
+    "file": "e2_train.parquet",
+    "role": "dev_train",
+    "total_rows": 350000,
+    "phishing_count": 175063,
+    "benign_count": 174937,
+    "phishing_prevalence": 0.5002,
+    "unique_registered_domains": 97309,
+    "file_size_bytes": 22246487,
+    "sha256": "9134247ac6d6462fcc26d3537ebd4668be20409626ae561c1e3ead73184fd2bc"
+  },
+  "e2_val": {
+    "file": "e2_val.parquet",
+    "role": "dev_val",
+    "total_rows": 126491,
+    "phishing_count": 33738,
+    "benign_count": 92753,
+    "phishing_prevalence": 0.2667,
+    "unique_registered_domains": 52861,
+    "file_size_bytes": 8982865,
+    "sha256": "7cc29be5c79f389f88552212dd82f5f980c1f44700e78ad42f5f2ec5bb2f1220"
+  },
+  "e2_test": {
+    "file": "held_out_e2_test.parquet",
+    "role": "held_out_test",
+    "total_rows": 178598,
+    "phishing_count": 78430,
+    "benign_count": 100168,
+    "phishing_prevalence": 0.4391,
+    "unique_registered_domains": 69854,
+    "file_size_bytes": 12154068,
+    "sha256": "a2e7bddf8ff2594a27580cdbd586292b439191db1dfe80b223f819ef7644190c"
+  },
+  "b_dev": {
+    "file": "b_dev.parquet",
+    "role": "b_dev_partition",
+    "total_rows": 167239,
+    "phishing_count": 72933,
+    "benign_count": 94306,
+    "phishing_prevalence": 0.4361,
+    "unique_registered_domains": 122717,
+    "file_size_bytes": 7365885,
+    "sha256": "5db9a797f2a28462a4b4b9521366578e030aaf87e2a5e0cf529f522442b4b920"
+  },
+  "b_dev_train": {
+    "file": "b_dev_train.parquet",
+    "role": "dev_train",
+    "total_rows": 118953,
+    "phishing_count": 52982,
+    "benign_count": 65971,
+    "phishing_prevalence": 0.4454,
+    "unique_registered_domains": 85903,
+    "file_size_bytes": 5412082,
+    "sha256": "151f4b6c4ea64ac1730d28d755bf705d49662671ad4c0000a83cfe373eef6968"
+  },
+  "b_dev_val": {
+    "file": "b_dev_val.parquet",
+    "role": "dev_val",
+    "total_rows": 48286,
+    "phishing_count": 19951,
+    "benign_count": 28335,
+    "phishing_prevalence": 0.4132,
+    "unique_registered_domains": 36815,
+    "file_size_bytes": 2260130,
+    "sha256": "8e2a2e49c05882d412d96a0b00ceb6801ac263038ab881b22a7b61bbdb00d2ad"
+  },
+  "b_test": {
+    "file": "held_out_b_test.parquet",
+    "role": "held_out_test",
+    "total_rows": 66056,
+    "phishing_count": 25554,
+    "benign_count": 40502,
+    "phishing_prevalence": 0.3869,
+    "unique_registered_domains": 52595,
+    "file_size_bytes": 3167535,
+    "sha256": "2675cf253dbdebedf517b1aa5b96814ad422a9b238a91200fe93e9217f4f6217"
+  },
+  "e3a_test_primary": {
+    "file": "held_out_e3a_test_primary.parquet",
+    "role": "held_out_test",
+    "total_rows": 66038,
+    "phishing_count": 25536,
+    "benign_count": 40502,
+    "phishing_prevalence": 0.3867,
+    "unique_registered_domains": 52591,
+    "file_size_bytes": 3167371,
+    "sha256": "c4ce3ee75a36dba814bda66c82dddb6872ef7efb6b692bd1d82a60f306113adb"
+  },
+  "e3a_test_sensitivity": {
+    "file": "held_out_e3a_test_sensitivity.parquet",
+    "role": "held_out_test",
+    "total_rows": 55614,
+    "phishing_count": 18847,
+    "benign_count": 36767,
+    "phishing_prevalence": 0.3389,
+    "unique_registered_domains": 49303,
+    "file_size_bytes": 2637759,
+    "sha256": "98f9f6afbfe01a2ccc5a3103d10d0df7ffc2abafec4800a5a3dde5f515aaaa8d"
+  },
+  "e3b_test_primary": {
+    "file": "held_out_e3b_test_primary.parquet",
+    "role": "held_out_test",
+    "total_rows": 178596,
+    "phishing_count": 78428,
+    "benign_count": 100168,
+    "phishing_prevalence": 0.4391,
+    "unique_registered_domains": 69852,
+    "file_size_bytes": 12188994,
+    "sha256": "b6b81ccc20a35e55564ed9b3571539095db12caca204ba7bd935bae97abc26cc"
+  },
+  "e3b_test_sensitivity": {
+    "file": "held_out_e3b_test_sensitivity.parquet",
+    "role": "held_out_test",
+    "total_rows": 139861,
+    "phishing_count": 53721,
+    "benign_count": 86140,
+    "phishing_prevalence": 0.3841,
+    "unique_registered_domains": 65443,
+    "file_size_bytes": 10029908,
+    "sha256": "b5f930d5eb3046146bb5e6b60be5ef20fed1f29d67c53d72d5c1d4c41f1f6ad8"
+  }
+}

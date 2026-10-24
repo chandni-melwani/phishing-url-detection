@@ -6,30 +6,50 @@
 random_seed: 42
 
 e1:
-  # Domain-grouped split, stratified by label.
+  # Domain-grouped split by registered domain, stratified by label.
   split_method: domain_grouped_stratified
-  train_frac: TBD   # proposed in Stage 1, approved as D2
-  val_frac: TBD
-  test_frac: TBD
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
 
 e2:
   # Chronological split at month boundaries.
+  # Exact windows approved in D2:
+  # Train: 2024-07 through 2025-03
+  # Val:   2025-04 through 2025-08 (note: 2025-05 has 0 rows in Source A)
+  # Test:  2025-09 through 2025-12
   split_method: chronological
-  train_end_month: TBD   # format: YYYY-MM; approved as D2
-  val_end_month: TBD     # format: YYYY-MM; approved as D2
+  train_start_month: "2024-07"
+  train_end_month: "2025-03"
+  val_start_month: "2025-04"
+  val_end_month: "2025-08"
+  test_start_month: "2025-09"
+  test_end_month: "2025-12"
+
+# Source B Partitioning:
+source_b:
+  dev_frac: 0.70    # B_dev domain-grouped partition for E3b and ablation diagnostics
+  test_frac: 0.30   # B_test strictly held-out partition for E3a test
+  dev_train_frac: 0.70  # B_dev_train (~70% of B_dev)
+  dev_val_frac: 0.30    # B_dev_val (~30% of B_dev)
+
+# Scheme and WWW handling approved in D1:
+d1_scheme_www:
+  core_action: strip_scheme_and_www   # strip http/https and www. before core feature extraction
+  ablation_study: evaluate_on_b_dev   # preserve has_https and has_www for B_dev ablation
 
 e3a:
-  # Cross-source: train on PhreshPhish E2 train, test on all of PhiUSIIL.
+  # Cross-source: train on PhreshPhish E2 train, validate on E2 val, test on Source B held-out test split (B_test).
   train_source: phreshphish_e2_train
   val_source: phreshphish_e2_val
-  test_source: phiusiil_full
+  test_source: phiusiil_b_test
   overlap_removal: exact_and_normalized_url   # primary variant
   sensitivity_variant: also_remove_registered_domain_overlap
 
 e3b:
-  # Cross-source reverse: train on PhiUSIIL, test on PhreshPhish E2 test.
-  train_source: phiusiil_train
-  val_source: phiusiil_val
+  # Cross-source reverse: train on Source B development split (B_dev_train), validate on B_dev_val, test on PhreshPhish E2 test.
+  train_source: phiusiil_b_dev_train
+  val_source: phiusiil_b_dev_val
   test_source: phreshphish_e2_test
   overlap_removal: exact_and_normalized_url   # primary variant
   sensitivity_variant: also_remove_registered_domain_overlap

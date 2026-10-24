@@ -1,0 +1,34 @@
+{
+  "source_a": {
+    "source_id": "phreshphish",
+    "total_raw_rows": 666315,
+    "exact_duplicates_removed": 0,
+    "label_conflict_unique_urls": 1,
+    "label_conflict_rows_removed": 5,
+    "normalized_duplicates_removed": 11221,
+    "final_clean_rows": 655089,
+    "phishing_count": 287231,
+    "benign_count": 367858,
+    "phishing_prevalence": 0.4385,
+    "unique_registered_domains": 186229,
+    "output_path": "data\\processed\\phreshphish_clean.parquet",
+    "file_size_bytes": 41269868,
+    "sha256": "be3764abc1dcb9e7833770bd0161103750a5b0683c0ae165ad45baa1f2c4f1a1"
+  },
+  "source_b": {
+    "source_id": "phiusiil",
+    "total_raw_rows": 235795,
+    "exact_duplicates_removed": 425,
+    "label_conflict_unique_urls": 42,
+    "label_conflict_rows_removed": 84,
+    "normalized_duplicates_removed": 1991,
+    "final_clean_rows": 233295,
+    "phishing_count": 98487,
+    "benign_count": 134808,
+    "phishing_prevalence": 0.4222,
+    "unique_registered_domains": 175311,
+    "output_path": "data\\processed\\phiusiil_clean.parquet",
+    "file_size_bytes": 10101560,
+    "sha256": "3f35c8b772412987ef67534851c0fc408129b6b29b8f07215fb1db770a045375"
+  }
+}

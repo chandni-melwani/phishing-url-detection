@@ -6,3 +6,6 @@ Past entries are **never edited**.
 | Date | Stage | Question | Options | User's Answer |
 |------|-------|----------|---------|---------------|
 | 2026-10-24 | 0 | D7 – Hardware and storage constraints | A) Data inside repo on C: (188 GB free); B) Different drive; C) Stream without saving to disk | A) Data stored inside `data/` in the repo on C: drive. RAM: 16 GB installed, ≈3.1 GB free at rest. GPU: Intel Iris Xe + NVIDIA GeForce (model TBC). XGBoost defaults to CPU; GPU not enabled without further approval. |
+| 2026-10-24 | 1 | D1 – URL scheme and `www` handling | A) Strip scheme and `www.` during canonicalization for core lexical features, keep HTTPS/www indicators for ablation on `B_dev`; B) Retain in core features; C) Discard completely | A) Strip URL schemes and the `www.` prefix during canonicalization for core lexical features. Preserve HTTPS and `www` indicators separately for an ablation study on `B_dev` during Stage 2. |
+| 2026-10-24 | 1 | D2 – Temporal split boundaries and E1 fractions | A) E1 70/15/15 domain-grouped; E2 Train 2024-07..2025-03, Val 2025-04..2025-08, Test 2025-09..2025-12; B) Balanced-only temporal | A) Adopt proposed E1 domain-grouped 70/15/15 split and E2 chronological windows: Train July 2024–March 2025; Validation April–August 2025; Test September–December 2025. |
+
