@@ -64,5 +64,24 @@
     "file_size_bytes": 1000108,
     "sha256": "bb27cc3d8e85b2b0c2e42b36fb76b2534b9623fc6cc4750a2dffe97ec9149055",
     "elapsed_seconds": 5.09
+  },
+  "extractor_provenance": {
+    "note": "Matrices generated at commit ef8b229 (stage3-features). Git blob hashes are SHA-1 of the stored Git object. On-disk SHA-256 is the hash of the file as Python read it at runtime (LF line endings, 9122 bytes). The Git blob was stored with CRLF (9402 bytes) due to a Windows autocrlf write; the two SHA-256 values therefore differ. The on-disk hash is the operationally correct provenance identifier for the feature matrices.",
+    "feature_extractor": {
+      "file": "src/feature_extraction.py",
+      "git_blob_sha1": "c6a8c7c035074713e9e5b899b7e47ae82c4d0b40",
+      "git_blob_sha256_crlf": "a2fdc85ccd043109fbdd981a178d9d9385098b276fbebb1bfa258842e55b4964",
+      "on_disk_sha256_lf": "46f2de1624f5d7ca500f6af363053ac78ebe2a6e6efa4129fe0509bf8ace0cef",
+      "on_disk_bytes": 9122,
+      "commit": "ef8b2290355dd3574e811f82f1129b6ebe6d5e4e"
+    },
+    "feature_config": {
+      "file": "config/features.yaml",
+      "git_blob_sha1": "b7dec4c0e9a7e02dcc77d9e25af57d020cda92cb",
+      "git_blob_sha256_crlf": "c2834293bc45247df690b035566d2edf07f7da7794f129cb5128efaee591a2c1",
+      "on_disk_sha256_lf": "24589a351e18b5e3411a327f29c80506b7209231bdcc2c01bc20cc9e4c391c61",
+      "on_disk_bytes": 991,
+      "commit": "ef8b2290355dd3574e811f82f1129b6ebe6d5e4e"
+    }
   }
 }

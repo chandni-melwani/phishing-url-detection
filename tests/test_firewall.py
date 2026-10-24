@@ -159,7 +159,11 @@ class TestStage3Manifest:
             )
 
     def test_manifest_feature_count(self) -> None:
-        """Every manifest entry must declare exactly 28 features."""
+        """Every split entry in the manifest must declare exactly 28 features.
+
+        Non-split entries (e.g. extractor_provenance) are skipped because they
+        do not carry a feature_count field.
+        """
         manifest_path = Path("results/tables/stage3_features_manifest.json")
         if not manifest_path.exists():
             pytest.skip("stage3_features_manifest.json not yet generated.")
@@ -167,13 +171,21 @@ class TestStage3Manifest:
         with open(manifest_path, "r", encoding="utf-8") as f:
             manifest = json.load(f)
 
-        for split_name, entry in manifest.items():
-            assert entry.get("feature_count") == 28, (
-                f"'{split_name}' has {entry.get('feature_count')} features, expected 28."
+        split_entries = {
+            k: v for k, v in manifest.items() if "feature_count" in v
+        }
+        assert split_entries, "No split entries with 'feature_count' found in manifest."
+        for split_name, entry in split_entries.items():
+            assert entry["feature_count"] == 28, (
+                f"'{split_name}' has {entry['feature_count']} features, expected 28."
             )
 
     def test_manifest_null_counts_are_zero(self) -> None:
-        """Every manifest entry must report null_count == 0."""
+        """Every split entry in the manifest must report null_count == 0.
+
+        Non-split entries (e.g. extractor_provenance) are skipped because they
+        do not carry a null_count field.
+        """
         manifest_path = Path("results/tables/stage3_features_manifest.json")
         if not manifest_path.exists():
             pytest.skip("stage3_features_manifest.json not yet generated.")
@@ -181,9 +193,13 @@ class TestStage3Manifest:
         with open(manifest_path, "r", encoding="utf-8") as f:
             manifest = json.load(f)
 
-        for split_name, entry in manifest.items():
-            assert entry.get("null_count") == 0, (
-                f"'{split_name}' has non-zero null_count: {entry.get('null_count')}."
+        split_entries = {
+            k: v for k, v in manifest.items() if "null_count" in v
+        }
+        assert split_entries, "No split entries with 'null_count' found in manifest."
+        for split_name, entry in split_entries.items():
+            assert entry["null_count"] == 0, (
+                f"'{split_name}' has non-zero null_count: {entry['null_count']}."
             )
 
 
