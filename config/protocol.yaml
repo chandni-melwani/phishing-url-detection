@@ -55,5 +55,12 @@ e3b:
   sensitivity_variant: also_remove_registered_domain_overlap
 
 # Threshold rule – selected on validation data only.
-# Approved by user as D3 before any test-set evaluation.
-threshold_rule: TBD
+# Approved by user as D3 Option A before any test-set evaluation.
+threshold_rule: maximize_f1_on_val
+
+# KNN subsample configuration approved as D4 Option A:
+knn:
+  subsample_train_frac: 0.10   # 10% stratified subsample of training data
+  random_seed: 42
+  eval_on_full_val_and_test: true
+

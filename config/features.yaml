@@ -3,6 +3,28 @@
 # a new DECISIONS.md entry. Do not add network-dependent features.
 
 tld_top_n: 20   # top-N TLDs as explicit one-hot categories; rest → "other"
+top_tlds:
+  - com
+  - io
+  - dev
+  - org
+  - app
+  - gov
+  - shop
+  - co.uk
+  - net
+  - link
+  - edu
+  - com.au
+  - top
+  - site
+  - info
+  - it
+  - cfd
+  - click
+  - com.br
+  - xyz
+
 
 # Scheme-dependent features (https flag, www flag) are EXCLUDED from the
 # core feature set pending decision D1, resolved after the Stage 1

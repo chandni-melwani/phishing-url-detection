@@ -1,0 +1,68 @@
+{
+  "e1_train": {
+    "source_split": "data/processed/e1_train.parquet",
+    "feature_matrix_file": "e1_train_features.parquet",
+    "rows": 472991,
+    "feature_count": 28,
+    "total_columns": 30,
+    "null_count": 0,
+    "file_size_bytes": 7332390,
+    "sha256": "41de7f5802c8f7d13b419dfcb792d618f23e44d4e4f6649d5f4f3ea3a13af844",
+    "elapsed_seconds": 49.81
+  },
+  "e1_val": {
+    "source_split": "data/processed/e1_val.parquet",
+    "feature_matrix_file": "e1_val_features.parquet",
+    "rows": 97269,
+    "feature_count": 28,
+    "total_columns": 30,
+    "null_count": 0,
+    "file_size_bytes": 1549996,
+    "sha256": "38cf44943ccaab95dcf0559d78c8a2648f1014dcb5ed6b78a66240b98cb0baf5",
+    "elapsed_seconds": 10.36
+  },
+  "e2_train": {
+    "source_split": "data/processed/e2_train.parquet",
+    "feature_matrix_file": "e2_train_features.parquet",
+    "rows": 350000,
+    "feature_count": 28,
+    "total_columns": 30,
+    "null_count": 0,
+    "file_size_bytes": 5413217,
+    "sha256": "f85dff37acc073dc5bcca4bb51e02363a8ebea6634e78c6d87bfa93a59f0baee",
+    "elapsed_seconds": 40.42
+  },
+  "e2_val": {
+    "source_split": "data/processed/e2_val.parquet",
+    "feature_matrix_file": "e2_val_features.parquet",
+    "rows": 126491,
+    "feature_count": 28,
+    "total_columns": 30,
+    "null_count": 0,
+    "file_size_bytes": 2149262,
+    "sha256": "f8a6792339dc00c771c9cd5035c7d22379ecabe7d0b03b625c2f04dce6323189",
+    "elapsed_seconds": 14.44
+  },
+  "b_dev_train": {
+    "source_split": "data/processed/b_dev_train.parquet",
+    "feature_matrix_file": "b_dev_train_features.parquet",
+    "rows": 118953,
+    "feature_count": 28,
+    "total_columns": 30,
+    "null_count": 0,
+    "file_size_bytes": 2316311,
+    "sha256": "8dbad3944c96dc3a0804b8a5104393bca90884aa5af623f8494e7fe6a9630586",
+    "elapsed_seconds": 12.13
+  },
+  "b_dev_val": {
+    "source_split": "data/processed/b_dev_val.parquet",
+    "feature_matrix_file": "b_dev_val_features.parquet",
+    "rows": 48286,
+    "feature_count": 28,
+    "total_columns": 30,
+    "null_count": 0,
+    "file_size_bytes": 1000108,
+    "sha256": "bb27cc3d8e85b2b0c2e42b36fb76b2534b9623fc6cc4750a2dffe97ec9149055",
+    "elapsed_seconds": 5.09
+  }
+}
