@@ -64,3 +64,15 @@ knn:
   random_seed: 42
   eval_on_full_val_and_test: true
 
+# Final Model Selection Rule approved as D5 Option A:
+d5_final_model_selection:
+  rule: highest_e2_val_pr_auc_with_efficiency_tiebreak
+  target_validation_split: e2_val
+  primary_metric: pr_auc
+  tiebreak_pr_auc_tolerance: 0.005
+  tiebreak_priority:
+    - lower_p95_latency_ms
+    - smaller_model_size_bytes
+  frozen_before_training: true
+  application_point: post_e2_validation_pre_held_out_test
+

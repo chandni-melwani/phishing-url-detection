@@ -1,0 +1,32 @@
+{
+  "experiment_id": "e1",
+  "model_name": "linear_svm",
+  "frozen_threshold": -0.169958,
+  "validation_metrics": {
+    "threshold": -0.169958,
+    "total_rows": 97269,
+    "phishing_rows": 36868,
+    "benign_rows": 60401,
+    "phishing_prevalence": 0.379,
+    "precision": 0.8257,
+    "recall": 0.8434,
+    "f1": 0.8345,
+    "pr_auc": 0.8993,
+    "roc_auc": 0.9146,
+    "fnr": 0.1566,
+    "fpr": 0.1087,
+    "tpr_at_1pct_fpr": 0.4041,
+    "confusion_matrix": {
+      "tp": 31096,
+      "fp": 6563,
+      "tn": 53838,
+      "fn": 5772
+    },
+    "split_name": "e1_val",
+    "latency_median_ms": 1.4701,
+    "latency_p95_ms": 1.861,
+    "latency_p99_ms": 2.1932,
+    "throughput_urls_per_sec": 474405.8
+  },
+  "timestamp_utc": "2026-10-24T16:35:30Z"
+}

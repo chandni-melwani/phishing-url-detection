@@ -1,0 +1,6 @@
+{
+  "subsample_size": 47299.0,
+  "train_time_s": 0.3322,
+  "inference_latency_median_ms": 29.4155,
+  "inference_latency_p95_ms": 36.113
+}

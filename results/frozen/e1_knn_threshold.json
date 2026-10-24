@@ -1,0 +1,32 @@
+{
+  "experiment_id": "e1",
+  "model_name": "knn",
+  "frozen_threshold": 0.326032,
+  "validation_metrics": {
+    "threshold": 0.326032,
+    "total_rows": 97269,
+    "phishing_rows": 36868,
+    "benign_rows": 60401,
+    "phishing_prevalence": 0.379,
+    "precision": 0.8435,
+    "recall": 0.8281,
+    "f1": 0.8358,
+    "pr_auc": 0.9067,
+    "roc_auc": 0.9324,
+    "fnr": 0.1719,
+    "fpr": 0.0938,
+    "tpr_at_1pct_fpr": 0.5449,
+    "confusion_matrix": {
+      "tp": 30532,
+      "fp": 5663,
+      "tn": 54738,
+      "fn": 6336
+    },
+    "split_name": "e1_val",
+    "latency_median_ms": 20.0379,
+    "latency_p95_ms": 28.6614,
+    "latency_p99_ms": 31.9489,
+    "throughput_urls_per_sec": 1146.0
+  },
+  "timestamp_utc": "2026-10-24T16:38:15Z"
+}

@@ -1,46 +1,97 @@
 # Model configuration.
-# Hyperparameter search spaces are proposed in Stage 4 and approved by
-# the user before any training begins. Do not populate hyperparams fields
-# without user approval.
+# Pinned and frozen for Stage 4 E1 baselines and subsequent stages.
 
 random_seed: 42
 
-# XGBoost device: CPU by default.
-# NVIDIA GPU is available but will not be enabled without user approval.
+# XGBoost device: CPU per Decision D7.
 xgboost_device: cpu
+
+# Hardware and parallelism controls:
+# Enforces bounded parallelism to respect 4 GB RAM budget and CPU resources.
+cv_n_jobs: 4
+model_n_jobs: 4
+
+# D5: Final Model Selection Rule (Approved Option A)
+# Applied after E2 validation results are available, but BEFORE opening any held-out test data.
+d5_final_model_selection:
+  rule: highest_e2_val_pr_auc_with_efficiency_tiebreak
+  target_validation_split: e2_val
+  primary_metric: pr_auc
+  tiebreak_pr_auc_tolerance: 0.005
+  tiebreak_priority:
+    - lower_p95_latency_ms
+    - smaller_model_size_bytes
+  frozen_before_training: true
+  application_point: post_e2_validation_pre_held_out_test
+
+# Hyperparameter selection metric: PR-AUC (average_precision)
+# Evaluated strictly via 3-fold Stratified CV on the training partition only.
+cv_scoring_metric: average_precision
+cv_folds: 3
 
 models:
   logistic_regression:
     requires_scaling: true
-    hyperparams: TBD   # proposed and approved in Stage 4
+    solver: lbfgs
+    penalty: l2
+    max_iter: 1000
+    candidate_param_grid:
+      C: [0.01, 0.1, 1.0, 10.0, 100.0]
 
   linear_svm:
     requires_scaling: true
-    # Score method: decision_function or CalibratedClassifierCV.
-    # Choice affects PR-AUC computation; decided before Stage 4 training.
-    calibration_method: TBD
-    hyperparams: TBD
+    loss: squared_hinge
+    penalty: l2
+    dual: auto
+    max_iter: 2000
+    score_method: decision_function
+    candidate_param_grid:
+      C: [0.01, 0.1, 1.0, 10.0, 100.0]
 
   knn:
     requires_scaling: true
-    # Subsample size and whether KNN runs in all experiments: D4.
-    # Resolved after cost measurement in Stage 4.
-    subsample: TBD
-    hyperparams: TBD
+    algorithm: kd_tree
+    weights: distance
+    subsample_train_frac: 0.10  # D4 Option A: 10% stratified subsample
+    subsample_seed: 42
+    candidate_param_grid:
+      n_neighbors: [3, 5, 7, 11, 15]
 
   decision_tree:
     requires_scaling: false
-    hyperparams: TBD
+    criterion: gini
+    candidate_configs:
+      - {max_depth: 10, min_samples_leaf: 10}
+      - {max_depth: 15, min_samples_leaf: 10}
+      - {max_depth: 20, min_samples_leaf: 10}
+      - {max_depth: 25, min_samples_leaf: 5}
+      - {max_depth: 30, min_samples_leaf: 5}
 
   random_forest:
     requires_scaling: false
-    hyperparams: TBD
+    n_estimators: 100
+    criterion: gini
+    candidate_configs:
+      - {max_depth: 15, min_samples_split: 10}
+      - {max_depth: 20, min_samples_split: 10}
+      - {max_depth: 25, min_samples_split: 5}
+      - {max_depth: 30, min_samples_split: 5}
+      - {max_depth: null, min_samples_split: 5}
 
   xgboost:
     requires_scaling: false
-    hyperparams: TBD
+    n_estimators: 100
+    tree_method: hist
+    device: cpu
+    eval_metric: logloss
+    candidate_configs:
+      - {max_depth: 6, learning_rate: 0.05, subsample: 0.8}
+      - {max_depth: 6, learning_rate: 0.10, subsample: 0.8}
+      - {max_depth: 8, learning_rate: 0.05, subsample: 0.8}
+      - {max_depth: 8, learning_rate: 0.10, subsample: 0.8}
+      - {max_depth: 10, learning_rate: 0.10, subsample: 0.8}
 
-# Isolation Forest: gated extension.
+# Isolation Forest: gated extension (AGENTS.md §5).
 # Built ONLY after Stages 4-6 are complete and approved.
 isolation_forest:
   enabled: false
