@@ -1,0 +1,25 @@
+# Dataset pins.
+# Commit hash / version fields are filled and frozen during Stage 1 audit.
+# Do NOT modify revision or version manually after Stage 1 is approved.
+
+phreshphish:
+  source: huggingface
+  dataset_id: phreshphish/phreshphish
+  revision: TBD_COMMIT_HASH   # pinned in Stage 1 after audit
+  columns_used: [url, label, date]
+  label_convention: TBD       # confirmed in Stage 1 audit
+  license: CC-BY-4.0
+
+phiusiil:
+  source: ucimlrepo
+  dataset_id: 967
+  version: TBD                # pinned in Stage 1 after audit
+  columns_used: [URL, label]
+  label_convention: "1=legitimate, 0=phishing — MUST BE FLIPPED to 1=phishing"
+  license: CC-BY-4.0
+
+random_seed: 42
+
+storage:
+  raw_data_dir: data/raw
+  processed_data_dir: data/processed

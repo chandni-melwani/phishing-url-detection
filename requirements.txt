@@ -1,0 +1,44 @@
+# Python 3.12, 64-bit, Windows
+# All packages have official wheels on PyPI for this platform.
+# Do not add network-capable packages (requests, httpx, aiohttp,
+# dnspython, whois, selenium, playwright, beautifulsoup4, etc.).
+
+# ── Data / ML core ────────────────────────────────────────────────
+pandas==2.2.3
+numpy==1.26.4
+scikit-learn==1.5.2
+xgboost==2.1.3
+shap==0.46.0
+
+# ── URL parsing ───────────────────────────────────────────────────
+# Network access is DISABLED in code:
+#   TLDExtract(suffix_list_urls=(), fallback_to_snapshot=True)
+tldextract==5.1.3
+
+# ── Feature computation ───────────────────────────────────────────
+scipy==1.14.1
+
+# ── Data storage ─────────────────────────────────────────────────
+pyarrow==17.0.0
+
+# ── Dataset acquisition (Stage 1 audit only) ─────────────────────
+# These libraries may ONLY access the two documented benchmark sources
+# (phreshphish/phreshphish on Hugging Face; UCI dataset id 967)
+# during the approved data-audit stage, after the user has approved
+# any download larger than 500 MB or job taking more than 15 minutes.
+# They are NOT imported anywhere in the feature extractor, model
+# pipeline, evaluation pipeline, or website.
+datasets==3.1.0
+ucimlrepo==0.0.7
+
+# ── Dashboard ────────────────────────────────────────────────────
+streamlit==1.40.0
+plotly==5.24.1
+
+# ── Testing ──────────────────────────────────────────────────────
+pytest==8.3.3
+pytest-cov==6.0.0
+
+# ── Utilities ────────────────────────────────────────────────────
+pyyaml==6.0.2
+joblib==1.4.2

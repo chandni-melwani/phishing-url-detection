@@ -1,0 +1,34 @@
+# Feature configuration.
+# Fixed per AGENTS.md §4. Changes require explicit user approval and
+# a new DECISIONS.md entry. Do not add network-dependent features.
+
+tld_top_n: 20   # top-N TLDs as explicit one-hot categories; rest → "other"
+
+# Scheme-dependent features (https flag, www flag) are EXCLUDED from the
+# core feature set pending decision D1, resolved after the Stage 1
+# scheme/www artifact report.
+scheme_features_enabled: false
+
+# Known URL shortener hostnames (partial seed list; reviewed in Stage 3).
+url_shorteners:
+  - bit.ly
+  - tinyurl.com
+  - t.co
+  - goo.gl
+  - ow.ly
+  - is.gd
+  - buff.ly
+  - ift.tt
+  - dlvr.it
+  - tiny.cc
+
+# Fixed suspicious keyword list per AGENTS.md §4.
+suspicious_keywords:
+  - login
+  - verify
+  - secure
+  - account
+  - update
+  - signin
+  - bank
+  - confirm

@@ -1,0 +1,48 @@
+# Model configuration.
+# Hyperparameter search spaces are proposed in Stage 4 and approved by
+# the user before any training begins. Do not populate hyperparams fields
+# without user approval.
+
+random_seed: 42
+
+# XGBoost device: CPU by default.
+# NVIDIA GPU is available but will not be enabled without user approval.
+xgboost_device: cpu
+
+models:
+  logistic_regression:
+    requires_scaling: true
+    hyperparams: TBD   # proposed and approved in Stage 4
+
+  linear_svm:
+    requires_scaling: true
+    # Score method: decision_function or CalibratedClassifierCV.
+    # Choice affects PR-AUC computation; decided before Stage 4 training.
+    calibration_method: TBD
+    hyperparams: TBD
+
+  knn:
+    requires_scaling: true
+    # Subsample size and whether KNN runs in all experiments: D4.
+    # Resolved after cost measurement in Stage 4.
+    subsample: TBD
+    hyperparams: TBD
+
+  decision_tree:
+    requires_scaling: false
+    hyperparams: TBD
+
+  random_forest:
+    requires_scaling: false
+    hyperparams: TBD
+
+  xgboost:
+    requires_scaling: false
+    hyperparams: TBD
+
+# Isolation Forest: gated extension.
+# Built ONLY after Stages 4-6 are complete and approved.
+isolation_forest:
+  enabled: false
+  train_on: benign_only
+  hyperparams: TBD

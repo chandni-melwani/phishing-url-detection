@@ -1,0 +1,82 @@
+{
+  "phreshphish": {
+    "dataset": "phreshphish",
+    "pinned_commit": "eca603e0ecd4f698f8d4d226c088659e72681239",
+    "sample_shard": "data/train-000.parquet",
+    "shard_total_file_size": 49639686,
+    "schema_columns": [
+      "sha256",
+      "url",
+      "label",
+      "target",
+      "date",
+      "lang",
+      "lang_score",
+      "html"
+    ],
+    "num_rows_shard_total": 1000,
+    "num_row_groups": 1,
+    "row_group_0_rows": 1000,
+    "columns_projected": [
+      "url",
+      "label",
+      "date"
+    ],
+    "table_in_memory_bytes": 84212,
+    "num_http_range_requests": 4,
+    "http_response_body_bytes_received": 99232,
+    "application_bytes_consumed": 99232,
+    "measurement_notes": "http_response_body_bytes_received measures verified HTTP 206 body bytes; excludes TLS framing and HTTP headers. application_bytes_consumed measures bytes delivered to PyArrow.",
+    "rg0_html_column_extent": [
+      74938,
+      49638025
+    ],
+    "rg0_html_column_compressed_bytes": 49563087,
+    "rg0_html_column_uncompressed_bytes": 279891448,
+    "html_boundary_status": "INCONCLUSIVE_OR_OVERLAPPED",
+    "html_overlap_details": [
+      {
+        "request_range": [
+          49574150,
+          49639685
+        ],
+        "overlap_bytes": 63875
+      }
+    ],
+    "elapsed_seconds": 5.727,
+    "python_tracked_peak_memory_mb": 0.248,
+    "memory_notes": "python_tracked_peak_memory_mb measures peak allocations tracked by tracemalloc inside Python runtime; does not measure total OS process working set.",
+    "http_requests_summary": [
+      {
+        "range": "bytes=49574150-49639685",
+        "bytes": 65536,
+        "content_range": "bytes 49574150-49639685/49639686"
+      },
+      {
+        "range": "bytes=35256-67095",
+        "bytes": 31840,
+        "content_range": "bytes 35256-67095/49639686"
+      },
+      {
+        "range": "bytes=67096-67327",
+        "bytes": 232,
+        "content_range": "bytes 67096-67327/49639686"
+      },
+      {
+        "range": "bytes=68251-69874",
+        "bytes": 1624,
+        "content_range": "bytes 68251-69874/49639686"
+      }
+    ]
+  },
+  "phiusiil": {
+    "dataset": "phiusiil",
+    "name": "PhiUSIIL Phishing URL (Website)",
+    "id": null,
+    "num_instances": 235795,
+    "num_features": 54,
+    "repository_url": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+    "metadata_bytes_transferred": 9475,
+    "elapsed_seconds": 1.002
+  }
+}

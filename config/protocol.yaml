@@ -1,0 +1,39 @@
+# Evaluation protocol configuration.
+# Boundaries are proposed in Stage 1 temporal report and frozen after
+# user approves D2. Threshold rule frozen after user approves D3.
+# Do NOT modify any field after its stage is approved.
+
+random_seed: 42
+
+e1:
+  # Domain-grouped split, stratified by label.
+  split_method: domain_grouped_stratified
+  train_frac: TBD   # proposed in Stage 1, approved as D2
+  val_frac: TBD
+  test_frac: TBD
+
+e2:
+  # Chronological split at month boundaries.
+  split_method: chronological
+  train_end_month: TBD   # format: YYYY-MM; approved as D2
+  val_end_month: TBD     # format: YYYY-MM; approved as D2
+
+e3a:
+  # Cross-source: train on PhreshPhish E2 train, test on all of PhiUSIIL.
+  train_source: phreshphish_e2_train
+  val_source: phreshphish_e2_val
+  test_source: phiusiil_full
+  overlap_removal: exact_and_normalized_url   # primary variant
+  sensitivity_variant: also_remove_registered_domain_overlap
+
+e3b:
+  # Cross-source reverse: train on PhiUSIIL, test on PhreshPhish E2 test.
+  train_source: phiusiil_train
+  val_source: phiusiil_val
+  test_source: phreshphish_e2_test
+  overlap_removal: exact_and_normalized_url   # primary variant
+  sensitivity_variant: also_remove_registered_domain_overlap
+
+# Threshold rule – selected on validation data only.
+# Approved by user as D3 before any test-set evaluation.
+threshold_rule: TBD
