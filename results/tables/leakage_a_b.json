@@ -1,0 +1,15 @@
+{
+  "source_a_rows": 666315,
+  "source_b_rows": 235795,
+  "exact_url_overlap_count": 141,
+  "normalized_url_overlap_count": 142,
+  "norm_overlap_breakdown": {
+    "agreed_phishing": 138,
+    "agreed_benign": 1,
+    "label_conflicts": 3
+  },
+  "source_a_unique_domains": 186228,
+  "source_b_unique_domains": 175351,
+  "registered_domain_intersection_count": 13318,
+  "domain_overlap_ratio_of_source_b": 0.076
+}

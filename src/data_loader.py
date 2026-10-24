@@ -1,16 +1,15 @@
 """
 data_loader.py
 ==============
-Loads raw datasets (PhreshPhish and PhiUSIIL) from their respective sources.
+Loads raw datasets (PhreshPhish and PhiUSIIL) from their cached extracts in data/raw/.
 
 Network-safety contract
 -----------------------
-- This module may contact Hugging Face and UCI ONLY during the approved
-  Stage 1 data-audit run, after the user has approved any download
-  larger than 500 MB or any job expected to take more than 15 minutes.
-- It must never fetch, open, resolve, or render any URL that appears
-  inside the dataset rows.
-- It is NOT imported by the feature extractor, model pipeline, or website.
+- Offline: reads from local Parquet files created during approved acquisition.
+- Never fetches, opens, resolves, or renders any URL from dataset rows.
+- Returns only approved columns:
+    PhreshPhish: ['url', 'label', 'date', 'published_split']
+    PhiUSIIL:    ['URL', 'label'] (flipped: 1 = phishing, 0 = legitimate)
 """
 
 from __future__ import annotations
@@ -22,53 +21,55 @@ import pandas as pd
 
 
 def load_phreshphish(
-    revision: str,
-    raw_dir: Path,
+    raw_dir: Path = Path("data/raw"),
     columns: Optional[list[str]] = None,
 ) -> pd.DataFrame:
-    """Load PhreshPhish from Hugging Face and retain only the specified columns.
+    """Load cached PhreshPhish extract from Parquet.
 
     Parameters
     ----------
-    revision:
-        Exact commit hash pinned in config/data.yaml.
     raw_dir:
-        Directory in which to cache the downloaded dataset.
+        Directory containing phreshphish_raw.parquet.
     columns:
-        Columns to keep. Defaults to ['url', 'label', 'date'].
-        The HTML column must never be retained.
+        Columns to load. Defaults to all available in extract.
 
     Returns
     -------
     pd.DataFrame
-        Raw dataframe with only the requested columns.
     """
-    raise NotImplementedError("Implement in Stage 1")
+    path = raw_dir / "phreshphish_raw.parquet"
+    if not path.exists():
+        raise FileNotFoundError(f"PhreshPhish raw extract not found at {path}")
+    df = pd.read_parquet(path, columns=columns)
+    return df
 
 
 def load_phiusiil(
-    dataset_id: int,
-    raw_dir: Path,
+    raw_dir: Path = Path("data/raw"),
     columns: Optional[list[str]] = None,
 ) -> pd.DataFrame:
-    """Load PhiUSIIL from the UCI ML Repository.
+    """Load cached PhiUSIIL extract from Parquet.
 
     Parameters
     ----------
-    dataset_id:
-        UCI dataset identifier (967).
     raw_dir:
-        Directory in which to cache the downloaded dataset.
+        Directory containing phiusiil_raw.parquet.
     columns:
-        Columns to keep. Defaults to ['URL', 'label'].
+        Columns to load. Defaults to ['URL', 'label'].
 
     Returns
     -------
     pd.DataFrame
-        Raw dataframe with only the requested columns.
     """
-    raise NotImplementedError("Implement in Stage 1")
+    path = raw_dir / "phiusiil_raw.parquet"
+    if not path.exists():
+        raise FileNotFoundError(f"PhiUSIIL raw extract not found at {path}")
+    df = pd.read_parquet(path, columns=columns)
+    return df
 
 
 if __name__ == "__main__":
-    pass
+    df_a = load_phreshphish()
+    print(f"Loaded PhreshPhish: {df_a.shape}, columns={list(df_a.columns)}")
+    df_b = load_phiusiil()
+    print(f"Loaded PhiUSIIL: {df_b.shape}, columns={list(df_b.columns)}")

@@ -1,0 +1,7 @@
+{
+  "diagnostic_subset_rows": 298953,
+  "phishing_prevalence": 0.4146,
+  "url_length_roc_auc": 0.3394,
+  "trivial_length_separable": false,
+  "majority_baseline_roc_auc": 0.5
+}

@@ -1,0 +1,116 @@
+{
+  "total_rows": 666315,
+  "exact_duplicate_rows": 0,
+  "exact_unique_urls": 666315,
+  "norm_duplicate_rows": 413,
+  "norm_unique_urls": 666086,
+  "label_conflict_unique_urls": 1,
+  "label_conflict_affected_rows": 2,
+  "domain_group_size_quantiles": {
+    "p50": 1.0,
+    "p90": 3.0,
+    "p95": 6.0,
+    "p99": 24.0,
+    "max": 19873,
+    "total_unique_domains": 186228
+  },
+  "top_20_domains": [
+    {
+      "domain": "gitbook.io",
+      "count": 19873
+    },
+    {
+      "domain": "webflow.io",
+      "count": 19692
+    },
+    {
+      "domain": "pages.dev",
+      "count": 15481
+    },
+    {
+      "domain": "wikipedia.org",
+      "count": 15308
+    },
+    {
+      "domain": "google.com",
+      "count": 13559
+    },
+    {
+      "domain": "weeblysite.com",
+      "count": 8509
+    },
+    {
+      "domain": "vercel.app",
+      "count": 8139
+    },
+    {
+      "domain": "weebly.com",
+      "count": 7888
+    },
+    {
+      "domain": "github.io",
+      "count": 7396
+    },
+    {
+      "domain": "r2.dev",
+      "count": 6611
+    },
+    {
+      "domain": "reddit.com",
+      "count": 4058
+    },
+    {
+      "domain": "facebook.com",
+      "count": 3934
+    },
+    {
+      "domain": "2mdn.net",
+      "count": 3873
+    },
+    {
+      "domain": "amazon.com",
+      "count": 3174
+    },
+    {
+      "domain": "blogspot.com",
+      "count": 2408
+    },
+    {
+      "domain": "imdb.com",
+      "count": 2235
+    },
+    {
+      "domain": "web.app",
+      "count": 2171
+    },
+    {
+      "domain": "youtube.com",
+      "count": 2072
+    },
+    {
+      "domain": "quora.com",
+      "count": 1944
+    },
+    {
+      "domain": "wixsite.com",
+      "count": 1842
+    }
+  ],
+  "published_split_audit": {
+    "train_rows": 498255,
+    "test_rows": 168060,
+    "train_date_range": [
+      "2024-07-02",
+      "2025-09-08"
+    ],
+    "test_date_range": [
+      "2025-09-08",
+      "2025-12-16"
+    ],
+    "chronological_inversion": false,
+    "exact_url_overlap_count": 0,
+    "norm_url_overlap_count": 2,
+    "registered_domain_overlap_count": 17471,
+    "registered_domain_overlap_ratio_of_test": 0.2682
+  }
+}

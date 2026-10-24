@@ -1,0 +1,32 @@
+{
+  "source_a": {
+    "dataset": "phreshphish",
+    "pinned_commit": "eca603e0ecd4f698f8d4d226c088659e72681239",
+    "rows": 666315,
+    "columns": [
+      "url",
+      "label",
+      "date",
+      "published_split"
+    ],
+    "output_path": "data\\raw\\phreshphish_raw.parquet",
+    "file_size_bytes": 28335635,
+    "sha256": "8819e85aec6b24720d6f76ad5f03d88a7c6508c75b6a92988aea8647a9a9f956",
+    "elapsed_seconds": 370.05
+  },
+  "source_b": {
+    "dataset": "phiusiil",
+    "uci_id": 967,
+    "archive_download_bytes": 15376007,
+    "archive_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+    "rows": 235795,
+    "columns": [
+      "URL",
+      "label"
+    ],
+    "output_path": "data\\raw\\phiusiil_raw.parquet",
+    "file_size_bytes": 5632851,
+    "sha256": "d0058a6d18dcc3593e096637eb40cd10972a86a8b7f626ff65af0603f6acc346",
+    "elapsed_seconds": 12.51
+  }
+}

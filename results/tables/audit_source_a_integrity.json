@@ -1,0 +1,23 @@
+{
+  "total_rows": 666315,
+  "null_urls": 0,
+  "empty_urls": 0,
+  "label_counts": {
+    "phishing": 298326,
+    "benign": 367989
+  },
+  "overall_phishing_prevalence": 0.4477,
+  "url_length_quantiles": {
+    "p50": 48.0,
+    "p90": 93.0,
+    "p95": 114.0,
+    "p99": 190.0,
+    "max": 25523,
+    "mean": 58.238160629732185
+  },
+  "non_ascii_url_count": 174,
+  "punycode_url_count": 699,
+  "date_parse_failures": 0,
+  "min_date": "2024-07-02",
+  "max_date": "2025-12-16"
+}
