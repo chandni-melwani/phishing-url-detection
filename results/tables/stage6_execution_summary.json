@@ -1,0 +1,10 @@
+{
+  "stage": 6,
+  "status": "COMPLETED",
+  "total_elapsed_seconds": 53.16,
+  "os_memory_info": {
+    "rss_mb": -1.0,
+    "peak_rss_mb": -1.0,
+    "private_commit_mb": -1.0
+  }
+}

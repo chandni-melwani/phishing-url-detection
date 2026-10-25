@@ -1,0 +1,155 @@
+{
+  "temporal_e2_train_vs_e2_test": {
+    "severe_drift_count": 3,
+    "moderate_drift_count": 0,
+    "severe_features": [
+      {
+        "feature": "tld_category",
+        "psi": 0.495384,
+        "ks_statistic": 0.120958
+      },
+      {
+        "feature": "path_length",
+        "psi": 0.397947,
+        "ks_statistic": 0.150213
+      },
+      {
+        "feature": "slash_count",
+        "psi": 0.369748,
+        "ks_statistic": 0.150233
+      }
+    ],
+    "moderate_features": []
+  },
+  "cross_source_a_to_b": {
+    "severe_drift_count": 10,
+    "moderate_drift_count": 3,
+    "severe_features": [
+      {
+        "feature": "path_length",
+        "psi": 4.036046,
+        "ks_statistic": 0.773029
+      },
+      {
+        "feature": "slash_count",
+        "psi": 3.943532,
+        "ks_statistic": 0.773049
+      },
+      {
+        "feature": "url_length",
+        "psi": 2.073841,
+        "ks_statistic": 0.611083
+      },
+      {
+        "feature": "path_depth",
+        "psi": 1.933218,
+        "ks_statistic": 0.617744
+      },
+      {
+        "feature": "letter_ratio",
+        "psi": 1.044315,
+        "ks_statistic": 0.450784
+      },
+      {
+        "feature": "hyphen_count_total",
+        "psi": 0.968557,
+        "ks_statistic": 0.377001
+      },
+      {
+        "feature": "tld_category",
+        "psi": 0.704672,
+        "ks_statistic": 0.208004
+      },
+      {
+        "feature": "subdomain_count",
+        "psi": 0.491518,
+        "ks_statistic": 0.329304
+      },
+      {
+        "feature": "dot_count",
+        "psi": 0.450932,
+        "ks_statistic": 0.317278
+      },
+      {
+        "feature": "longest_digit_run",
+        "psi": 0.2515,
+        "ks_statistic": 0.212967
+      }
+    ],
+    "moderate_features": [
+      {
+        "feature": "digit_count",
+        "psi": 0.241726,
+        "ks_statistic": 0.212967
+      },
+      {
+        "feature": "digit_ratio",
+        "psi": 0.231571,
+        "ks_statistic": 0.212967
+      },
+      {
+        "feature": "host_length",
+        "psi": 0.165951,
+        "ks_statistic": 0.169883
+      }
+    ]
+  },
+  "cross_source_b_to_a": {
+    "severe_drift_count": 7,
+    "moderate_drift_count": 3,
+    "severe_features": [
+      {
+        "feature": "path_length",
+        "psi": 1.757668,
+        "ks_statistic": 0.566926
+      },
+      {
+        "feature": "path_depth",
+        "psi": 1.586268,
+        "ks_statistic": 0.566917
+      },
+      {
+        "feature": "url_length",
+        "psi": 1.464701,
+        "ks_statistic": 0.527646
+      },
+      {
+        "feature": "slash_count",
+        "psi": 1.351047,
+        "ks_statistic": 0.543572
+      },
+      {
+        "feature": "letter_ratio",
+        "psi": 0.929935,
+        "ks_statistic": 0.383436
+      },
+      {
+        "feature": "hyphen_count_total",
+        "psi": 0.432441,
+        "ks_statistic": 0.309049
+      },
+      {
+        "feature": "tld_category",
+        "psi": 0.398187,
+        "ks_statistic": 0.043495
+      }
+    ],
+    "moderate_features": [
+      {
+        "feature": "digit_count",
+        "psi": 0.218316,
+        "ks_statistic": 0.211415
+      },
+      {
+        "feature": "longest_digit_run",
+        "psi": 0.217886,
+        "ks_statistic": 0.211415
+      },
+      {
+        "feature": "dot_count",
+        "psi": 0.126844,
+        "ks_statistic": 0.176525
+      }
+    ]
+  }
+}

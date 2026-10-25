@@ -1,0 +1,7 @@
+model,e1_train_time_s,e2_train_time_s,e3b_train_time_s,e2_latency_median_ms,e2_latency_p95_ms,e2_throughput_urls_per_sec,e1_model_size_bytes,e2_model_size_bytes,e3b_model_size_bytes,e2_model_size_mb
+logistic_regression,11.93,2.37,0.93,3.9344,6.3057,186403.7,3391,3392,3394,0.0
+linear_svm,26.13,10.34,2.44,3.8753,6.3107,211403.1,3357,3347,3358,0.0
+knn,0.36,0.67,0.09,17.4208,22.2967,1481.6,4758633,3482866,871816,3.32
+decision_tree,10.39,8.89,0.67,1.3338,1.9349,526343.5,153511,132736,57039,0.13
+random_forest,17.88,28.83,2.55,15.1258,30.9633,37728.4,49976741,32434805,2830123,30.93
+xgboost,3.54,4.64,1.25,1.7145,2.5523,271665.3,694566,671910,152035,0.64

@@ -133,12 +133,17 @@ def compute_all_metrics(
     rec = float(recall_score(y_true, y_pred, zero_division=0))
     f1 = float(f1_score(y_true, y_pred, zero_division=0))
 
-    pr_auc = float(average_precision_score(y_true, y_score))
-    roc_auc = float(roc_auc_score(y_true, y_score))
+    if positives > 0 and negatives > 0:
+        pr_auc = round(float(average_precision_score(y_true, y_score)), 4)
+        roc_auc = round(float(roc_auc_score(y_true, y_score)), 4)
+        tpr_at_1pct = round(float(tpr_at_fpr(y_true, y_score, target_fpr=0.01)), 4)
+    else:
+        pr_auc = float("nan")
+        roc_auc = float("nan")
+        tpr_at_1pct = float("nan")
 
     fnr = float(fn / (fn + tp)) if (fn + tp) > 0 else 0.0
     fpr = float(fp / (fp + tn)) if (fp + tn) > 0 else 0.0
-    tpr_at_1pct = float(tpr_at_fpr(y_true, y_score, target_fpr=0.01))
 
     return {
         "threshold": round(float(threshold), 6),
@@ -149,11 +154,11 @@ def compute_all_metrics(
         "precision": round(prec, 4),
         "recall": round(rec, 4),
         "f1": round(f1, 4),
-        "pr_auc": round(pr_auc, 4),
-        "roc_auc": round(roc_auc, 4),
+        "pr_auc": pr_auc,
+        "roc_auc": roc_auc,
         "fnr": round(fnr, 4),
         "fpr": round(fpr, 4),
-        "tpr_at_1pct_fpr": round(tpr_at_1pct, 4),
+        "tpr_at_1pct_fpr": tpr_at_1pct,
         "confusion_matrix": {
             "tp": tp,
             "fp": fp,

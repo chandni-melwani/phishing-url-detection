@@ -1,0 +1,841 @@
+{
+  "e2_temporal": {
+    "total_evaluated": 178598,
+    "tp_count": 68445,
+    "tn_count": 94908,
+    "fp_count": 5260,
+    "fn_count": 9985,
+    "feature_profiles": {
+      "TP_mean": {
+        "url_length": 54.1415,
+        "host_length": 23.5486,
+        "path_length": 11.2893,
+        "query_length": 18.8979,
+        "subdomain_count": 0.7008,
+        "dot_count": 2.2455,
+        "hyphen_count_host": 0.7017,
+        "hyphen_count_total": 1.1068,
+        "host_is_ip": 0.0038,
+        "punycode_present": 0.0072,
+        "has_port": 0.0103,
+        "host_entropy": 3.6378,
+        "at_count": 0.0101,
+        "question_count": 0.282,
+        "equals_count": 0.4661,
+        "ampersand_count": 0.1909,
+        "percent_count": 0.4366,
+        "slash_count": 0.8454,
+        "digit_count": 8.0306,
+        "digit_ratio": 0.0895,
+        "letter_ratio": 0.783,
+        "longest_digit_run": 2.1241,
+        "path_depth": 0.5543,
+        "query_param_count": 0.4624,
+        "double_slash_path": 0.0117,
+        "is_url_shortener": 0.0005,
+        "suspicious_keyword_count": 0.0647
+      },
+      "TN_mean": {
+        "url_length": 50.2716,
+        "host_length": 14.8859,
+        "path_length": 35.3856,
+        "query_length": 0.0,
+        "subdomain_count": 0.261,
+        "dot_count": 1.5028,
+        "hyphen_count_host": 0.0405,
+        "hyphen_count_total": 2.5527,
+        "host_is_ip": 0.0,
+        "punycode_present": 0.0001,
+        "has_port": 0.0,
+        "host_entropy": 3.2796,
+        "at_count": 0.005,
+        "question_count": 0.0,
+        "equals_count": 0.0,
+        "ampersand_count": 0.0,
+        "percent_count": 0.0479,
+        "slash_count": 2.6659,
+        "digit_count": 2.8444,
+        "digit_ratio": 0.05,
+        "letter_ratio": 0.8105,
+        "longest_digit_run": 1.9488,
+        "path_depth": 2.321,
+        "query_param_count": 0.0,
+        "double_slash_path": 0.0003,
+        "is_url_shortener": 0.0,
+        "suspicious_keyword_count": 0.0517
+      },
+      "FP_mean": {
+        "url_length": 29.2205,
+        "host_length": 20.4068,
+        "path_length": 8.5905,
+        "query_length": 0.2133,
+        "subdomain_count": 0.5734,
+        "dot_count": 1.8169,
+        "hyphen_count_host": 0.3462,
+        "hyphen_count_total": 0.5183,
+        "host_is_ip": 0.0,
+        "punycode_present": 0.0021,
+        "has_port": 0.0,
+        "host_entropy": 3.5022,
+        "at_count": 0.0008,
+        "question_count": 0.0099,
+        "equals_count": 0.0124,
+        "ampersand_count": 0.0025,
+        "percent_count": 0.012,
+        "slash_count": 1.3348,
+        "digit_count": 1.5483,
+        "digit_ratio": 0.0362,
+        "letter_ratio": 0.8242,
+        "longest_digit_run": 0.9078,
+        "path_depth": 0.7213,
+        "query_param_count": 0.0124,
+        "double_slash_path": 0.0008,
+        "is_url_shortener": 0.0002,
+        "suspicious_keyword_count": 0.0903
+      },
+      "FN_mean": {
+        "url_length": 59.227,
+        "host_length": 15.9168,
+        "path_length": 43.1793,
+        "query_length": 0.0,
+        "subdomain_count": 0.3253,
+        "dot_count": 2.1023,
+        "hyphen_count_host": 0.0511,
+        "hyphen_count_total": 2.6158,
+        "host_is_ip": 0.0,
+        "punycode_present": 0.0002,
+        "has_port": 0.0221,
+        "host_entropy": 3.3638,
+        "at_count": 0.1031,
+        "question_count": 0.0,
+        "equals_count": 0.0009,
+        "ampersand_count": 0.0002,
+        "percent_count": 0.3499,
+        "slash_count": 2.7073,
+        "digit_count": 6.1985,
+        "digit_ratio": 0.0853,
+        "letter_ratio": 0.7778,
+        "longest_digit_run": 2.8373,
+        "path_depth": 2.5225,
+        "query_param_count": 0.0,
+        "double_slash_path": 0.0104,
+        "is_url_shortener": 0.0,
+        "suspicious_keyword_count": 0.1192
+      }
+    },
+    "sample_false_positives": [
+      {
+        "url_string": "https://hotsmiles.carestack.com/",
+        "score": 0.8331,
+        "url_length": 24,
+        "host_entropy": 3.5884,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://mail.swayzee.com/",
+        "score": 0.7754,
+        "url_length": 17,
+        "host_entropy": 3.5,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.justfuckholes.com/river.html",
+        "score": 0.4022,
+        "url_length": 28,
+        "host_entropy": 3.6169,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.ashleyhomestorenorth.ca/",
+        "score": 0.7228,
+        "url_length": 24,
+        "host_entropy": 3.5555,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://silhouette-studio.en.softonic.com/",
+        "score": 0.5608,
+        "url_length": 34,
+        "host_entropy": 3.692,
+        "hyphen_count_host": 1,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://wordle.wekele.com/",
+        "score": 0.7347,
+        "url_length": 18,
+        "host_entropy": 3.1463,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://pay.ovoenergy.com/",
+        "score": 0.7791,
+        "url_length": 18,
+        "host_entropy": 3.4548,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://qpon-site.com/",
+        "score": 0.6394,
+        "url_length": 14,
+        "host_entropy": 3.5466,
+        "hyphen_count_host": 1,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.elmbridge.gov.uk/planning",
+        "score": 0.4674,
+        "url_length": 25,
+        "host_entropy": 3.625,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://julieandrewscollection.com/",
+        "score": 0.3961,
+        "url_length": 27,
+        "host_entropy": 3.8151,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      }
+    ],
+    "sample_false_negatives": [
+      {
+        "url_string": "https://kn-handyman.co.uk/blue.html",
+        "score": 0.0581,
+        "url_length": 27,
+        "host_entropy": 3.4548,
+        "hyphen_count_host": 1,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.itpeshots.com/campaigns/ya4203c19s346/track-url/bm8964s72p0f1/bf04a05214afec7c037ddfc1fd49d0c535cab809",
+        "score": 0.0891,
+        "url_length": 102,
+        "host_entropy": 3.2389,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.sociomix.com/c/entertainment/how-to-make-calls-on-robinhood-quickly-easily/1761295693",
+        "score": 0.0019,
+        "url_length": 85,
+        "host_entropy": 2.6887,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.sxxjym.com/rok1nkuten",
+        "score": 0.2871,
+        "url_length": 21,
+        "host_entropy": 2.9219,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.oddcircles.com/events/6a9b4e24-d9f6-4a17-b955-081473dcf136/Robinhood%20Customer%20Service%20Contact%20Information%20%20Live%20Chat",
+        "score": 0.252,
+        "url_length": 130,
+        "host_entropy": 3.182,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.goodreads.com/quotes/13608953-how-to-get-money-out-of-robinhood-wallet-call-1-307-920-9672-for",
+        "score": 0.0016,
+        "url_length": 94,
+        "host_entropy": 3.1808,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://dusubu.sbmc.eronicae.com/index/login",
+        "score": 0.108,
+        "url_length": 36,
+        "host_entropy": 3.5739,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 1
+      },
+      {
+        "url_string": "https://forum.b-zone.ro/topic/484839-18%E2%9B%A7full-list-robinhood-wallet-support%C2%AE%EF%B8%8F-%E2%9B%A7toll-free%E2%84%A2%EF%B8%8F-contact-numbers-a-step-by-step-guide/",
+        "score": 0.0345,
+        "url_length": 164,
+        "host_entropy": 3.3232,
+        "hyphen_count_host": 1,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.zupyak.com/p/4664722/t/how-to-withdraw-money-from-robinhood-immediately-help-support",
+        "score": 0.0007,
+        "url_length": 84,
+        "host_entropy": 3.3219,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://hubicl.org/projects/fvghjk",
+        "score": 0.0094,
+        "url_length": 26,
+        "host_entropy": 3.3219,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      }
+    ]
+  },
+  "e3a_cross_source_primary": {
+    "total_evaluated": 66038,
+    "tp_count": 22910,
+    "tn_count": 454,
+    "fp_count": 40048,
+    "fn_count": 2626,
+    "feature_profiles": {
+      "TP_mean": {
+        "url_length": 35.4024,
+        "host_length": 22.9429,
+        "path_length": 5.768,
+        "query_length": 6.617,
+        "subdomain_count": 0.7591,
+        "dot_count": 1.9765,
+        "hyphen_count_host": 0.4308,
+        "hyphen_count_total": 0.5203,
+        "host_is_ip": 0.0079,
+        "punycode_present": 0.0022,
+        "has_port": 0.0002,
+        "host_entropy": 3.5775,
+        "at_count": 0.0086,
+        "question_count": 0.0813,
+        "equals_count": 0.1502,
+        "ampersand_count": 0.0866,
+        "percent_count": 0.0621,
+        "slash_count": 0.7332,
+        "digit_count": 4.3301,
+        "digit_ratio": 0.0906,
+        "letter_ratio": 0.7957,
+        "longest_digit_run": 1.883,
+        "path_depth": 0.3825,
+        "query_param_count": 0.1563,
+        "double_slash_path": 0.0072,
+        "is_url_shortener": 0.013,
+        "suspicious_keyword_count": 0.0925
+      },
+      "TN_mean": {
+        "url_length": 15.4604,
+        "host_length": 15.4604,
+        "path_length": 0.0,
+        "query_length": 0.0,
+        "subdomain_count": 1.0374,
+        "dot_count": 2.0374,
+        "hyphen_count_host": 0.0044,
+        "hyphen_count_total": 0.0044,
+        "host_is_ip": 0.0,
+        "punycode_present": 0.0,
+        "has_port": 0.0,
+        "host_entropy": 3.2847,
+        "at_count": 0.0,
+        "question_count": 0.0,
+        "equals_count": 0.0,
+        "ampersand_count": 0.0,
+        "percent_count": 0.0,
+        "slash_count": 0.0,
+        "digit_count": 0.0132,
+        "digit_ratio": 0.0009,
+        "letter_ratio": 0.859,
+        "longest_digit_run": 0.0132,
+        "path_depth": 0.0,
+        "query_param_count": 0.0,
+        "double_slash_path": 0.0,
+        "is_url_shortener": 0.0,
+        "suspicious_keyword_count": 0.0044
+      },
+      "FP_mean": {
+        "url_length": 15.288,
+        "host_length": 15.288,
+        "path_length": 0.0,
+        "query_length": 0.0,
+        "subdomain_count": 0.021,
+        "dot_count": 1.155,
+        "hyphen_count_host": 0.0853,
+        "hyphen_count_total": 0.0853,
+        "host_is_ip": 0.0,
+        "punycode_present": 0.0,
+        "has_port": 0.0,
+        "host_entropy": 3.3087,
+        "at_count": 0.0,
+        "question_count": 0.0,
+        "equals_count": 0.0,
+        "ampersand_count": 0.0,
+        "percent_count": 0.0,
+        "slash_count": 0.0,
+        "digit_count": 0.0513,
+        "digit_ratio": 0.0041,
+        "letter_ratio": 0.9079,
+        "longest_digit_run": 0.0505,
+        "path_depth": 0.0,
+        "query_param_count": 0.0,
+        "double_slash_path": 0.0,
+        "is_url_shortener": 0.0,
+        "suspicious_keyword_count": 0.0034
+      },
+      "FN_mean": {
+        "url_length": 40.5834,
+        "host_length": 17.0689,
+        "path_length": 23.508,
+        "query_length": 0.0,
+        "subdomain_count": 0.3001,
+        "dot_count": 1.8979,
+        "hyphen_count_host": 0.0952,
+        "hyphen_count_total": 0.5804,
+        "host_is_ip": 0.0,
+        "punycode_present": 0.0015,
+        "has_port": 0.0015,
+        "host_entropy": 3.4053,
+        "at_count": 0.0301,
+        "question_count": 0.0,
+        "equals_count": 0.0008,
+        "ampersand_count": 0.0011,
+        "percent_count": 0.0556,
+        "slash_count": 2.6359,
+        "digit_count": 2.6546,
+        "digit_ratio": 0.0498,
+        "letter_ratio": 0.8148,
+        "longest_digit_run": 1.3945,
+        "path_depth": 2.2201,
+        "query_param_count": 0.0,
+        "double_slash_path": 0.0069,
+        "is_url_shortener": 0.0,
+        "suspicious_keyword_count": 0.1813
+      }
+    },
+    "sample_false_positives": [
+      {
+        "url_string": "https://www.raid-advisory.com",
+        "score": 0.9959,
+        "url_length": 17,
+        "host_entropy": 3.4992,
+        "hyphen_count_host": 1,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.copelandcoins.com",
+        "score": 0.99,
+        "url_length": 17,
+        "host_entropy": 3.4104,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.japa.or.jp",
+        "score": 0.9709,
+        "url_length": 10,
+        "host_entropy": 2.5219,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.ryandeal.com",
+        "score": 0.9957,
+        "url_length": 12,
+        "host_entropy": 3.4183,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.city-furniture.be",
+        "score": 0.9959,
+        "url_length": 17,
+        "host_entropy": 3.4992,
+        "hyphen_count_host": 1,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.whatsong.org",
+        "score": 0.9946,
+        "url_length": 12,
+        "host_entropy": 3.2516,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.paratime.ca",
+        "score": 0.9903,
+        "url_length": 11,
+        "host_entropy": 3.0272,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.jbaudit.go.jp",
+        "score": 0.983,
+        "url_length": 13,
+        "host_entropy": 3.3927,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.novodevichye.com",
+        "score": 0.9877,
+        "url_length": 16,
+        "host_entropy": 3.3278,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.prabhatbooks.com",
+        "score": 0.9919,
+        "url_length": 16,
+        "host_entropy": 3.4528,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      }
+    ],
+    "sample_false_negatives": [
+      {
+        "url_string": "http://www.barrierfreerealtors.com/nsiftrsa/michal/loga/sms.php",
+        "score": 0.1638,
+        "url_length": 52,
+        "host_entropy": 3.3275,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://zadksa.com/validacion",
+        "score": 0.1553,
+        "url_length": 21,
+        "host_entropy": 3.1219,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://dicerindustries.com/cm/index.htm",
+        "score": 0.224,
+        "url_length": 32,
+        "host_entropy": 3.4714,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "http://wvvwcajasullana.com/",
+        "score": 0.2505,
+        "url_length": 20,
+        "host_entropy": 3.4058,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "http://ebayshopapp.org/",
+        "score": 0.1031,
+        "url_length": 16,
+        "host_entropy": 3.3232,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://onlinequranteaching.com/public/1vqjk0rpxnzwyhfxwnp9jpgqgrqqhlet",
+        "score": 0.318,
+        "url_length": 63,
+        "host_entropy": 3.741,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.a-q-f.com/openpc/directlogin.do",
+        "score": 0.2533,
+        "url_length": 31,
+        "host_entropy": 2.9477,
+        "hyphen_count_host": 2,
+        "suspicious_keyword_count": 1
+      },
+      {
+        "url_string": "http://e-serviceparts.info/landingpages/daec0dfa-de7a-4f73-9b8e-44fde686ce12/g8uum2m1rxyxnkpjltcrjomua3xgrj2zxadpjw7-9_i",
+        "score": 0.0832,
+        "url_length": 113,
+        "host_entropy": 3.6819,
+        "hyphen_count_host": 1,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://tunehard.com/ibg/client/l_home_s.php",
+        "score": 0.1093,
+        "url_length": 36,
+        "host_entropy": 3.585,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://ecolebiblique.com/onedriverjs/index.php",
+        "score": 0.1149,
+        "url_length": 39,
+        "host_entropy": 3.2195,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      }
+    ]
+  },
+  "e3b_cross_source_primary": {
+    "total_evaluated": 178596,
+    "tp_count": 73807,
+    "tn_count": 0,
+    "fp_count": 100168,
+    "fn_count": 4621,
+    "feature_profiles": {
+      "TP_mean": {
+        "url_length": 57.1282,
+        "host_length": 22.8987,
+        "path_length": 16.3107,
+        "query_length": 17.5249,
+        "subdomain_count": 0.6862,
+        "dot_count": 2.2875,
+        "hyphen_count_host": 0.6425,
+        "hyphen_count_total": 1.3651,
+        "host_is_ip": 0.0035,
+        "punycode_present": 0.0066,
+        "has_port": 0.0125,
+        "host_entropy": 3.6161,
+        "at_count": 0.0233,
+        "question_count": 0.2615,
+        "equals_count": 0.4323,
+        "ampersand_count": 0.177,
+        "percent_count": 0.4522,
+        "slash_count": 1.1502,
+        "digit_count": 8.2798,
+        "digit_ratio": 0.0941,
+        "letter_ratio": 0.7745,
+        "longest_digit_run": 2.3479,
+        "path_depth": 0.8553,
+        "query_param_count": 0.4288,
+        "double_slash_path": 0.0123,
+        "is_url_shortener": 0.0005,
+        "suspicious_keyword_count": 0.0759
+      },
+      "TN_mean": {},
+      "FP_mean": {
+        "url_length": 49.1661,
+        "host_length": 15.1758,
+        "path_length": 33.9786,
+        "query_length": 0.0112,
+        "subdomain_count": 0.2774,
+        "dot_count": 1.5193,
+        "hyphen_count_host": 0.0565,
+        "hyphen_count_total": 2.4458,
+        "host_is_ip": 0.0,
+        "punycode_present": 0.0002,
+        "has_port": 0.0,
+        "host_entropy": 3.2913,
+        "at_count": 0.0048,
+        "question_count": 0.0005,
+        "equals_count": 0.0007,
+        "ampersand_count": 0.0001,
+        "percent_count": 0.046,
+        "slash_count": 2.596,
+        "digit_count": 2.7763,
+        "digit_ratio": 0.0493,
+        "letter_ratio": 0.8112,
+        "longest_digit_run": 1.8941,
+        "path_depth": 2.237,
+        "query_param_count": 0.0006,
+        "double_slash_path": 0.0004,
+        "is_url_shortener": 0.0,
+        "suspicious_keyword_count": 0.0537
+      },
+      "FN_mean": {
+        "url_length": 17.4415,
+        "host_length": 17.4397,
+        "path_length": 0.0,
+        "query_length": 0.0015,
+        "subdomain_count": 0.1233,
+        "dot_count": 1.2653,
+        "hyphen_count_host": 0.2415,
+        "hyphen_count_total": 0.2415,
+        "host_is_ip": 0.0,
+        "punycode_present": 0.0017,
+        "has_port": 0.0,
+        "host_entropy": 3.3916,
+        "at_count": 0.0,
+        "question_count": 0.0002,
+        "equals_count": 0.0002,
+        "ampersand_count": 0.0,
+        "percent_count": 0.0,
+        "slash_count": 0.0,
+        "digit_count": 0.095,
+        "digit_ratio": 0.0069,
+        "letter_ratio": 0.9065,
+        "longest_digit_run": 0.092,
+        "path_depth": 0.0,
+        "query_param_count": 0.0002,
+        "double_slash_path": 0.0,
+        "is_url_shortener": 0.0,
+        "suspicious_keyword_count": 0.0045
+      }
+    },
+    "sample_false_positives": [
+      {
+        "url_string": "https://www.comax.co.il/max2000_net_2022/system/code_mlang_g.aspx",
+        "score": 0.9999,
+        "url_length": 53,
+        "host_entropy": 2.914,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://ads.brandcdn.com/html/94550784_728x90_674de7e3bf9ca.html",
+        "score": 0.9999,
+        "url_length": 56,
+        "host_entropy": 3.2028,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://s0.2mdn.net/sadbundle/13268025335908112520/index.html",
+        "score": 0.9999,
+        "url_length": 53,
+        "host_entropy": 3.0958,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.lenovo.com/pl/pl/",
+        "score": 0.9999,
+        "url_length": 17,
+        "host_entropy": 2.8464,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www1.jobdiva.com/employers/myjobs/suggestedcriterialayer.jsp",
+        "score": 0.9999,
+        "url_length": 60,
+        "host_entropy": 3.4528,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.horipro.co.jp/kinamiharuka/",
+        "score": 0.9999,
+        "url_length": 27,
+        "host_entropy": 2.8731,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://legacy.herenow.com/results/",
+        "score": 0.9999,
+        "url_length": 27,
+        "host_entropy": 3.5724,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.facebook.com/groups/LondonWithKids/posts/2133353483676663/",
+        "score": 0.9999,
+        "url_length": 58,
+        "host_entropy": 3.0221,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://plans.optimatax.com/login",
+        "score": 0.9999,
+        "url_length": 25,
+        "host_entropy": 3.4714,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 1
+      },
+      {
+        "url_string": "https://www.healthdirect.gov.au/body-mass-index-bmi-and-waist-circumference",
+        "score": 0.9999,
+        "url_length": 63,
+        "host_entropy": 3.7216,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      }
+    ],
+    "sample_false_negatives": [
+      {
+        "url_string": "https://tangermarche.fr",
+        "score": 0.238,
+        "url_length": 15,
+        "host_entropy": 3.3232,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "http://dragondominoqq.cc",
+        "score": 0.1836,
+        "url_length": 17,
+        "host_entropy": 3.3372,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "http://vxfeudnzgtpvz.cc",
+        "score": 0.2509,
+        "url_length": 16,
+        "host_entropy": 3.625,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://ulvua.vip",
+        "score": 0.2279,
+        "url_length": 9,
+        "host_entropy": 2.7255,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://keinanzeifgen.de",
+        "score": 0.2313,
+        "url_length": 16,
+        "host_entropy": 3.0778,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://topto.shop",
+        "score": 0.3057,
+        "url_length": 10,
+        "host_entropy": 2.4464,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "http://pswgukffqv.cc",
+        "score": 0.2927,
+        "url_length": 13,
+        "host_entropy": 3.3927,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "http://kewzmlrdrfmoxv.cc",
+        "score": 0.2582,
+        "url_length": 17,
+        "host_entropy": 3.7345,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://autoservisamk.ru",
+        "score": 0.2413,
+        "url_length": 16,
+        "host_entropy": 3.5,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      },
+      {
+        "url_string": "https://www.unesco.gov.ph",
+        "score": 0.0775,
+        "url_length": 13,
+        "host_entropy": 3.3927,
+        "hyphen_count_host": 0,
+        "suspicious_keyword_count": 0
+      }
+    ]
+  }
+}

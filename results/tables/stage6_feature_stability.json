@@ -1,0 +1,114 @@
+{
+  "jaccard_top5": {
+    "e1_internal": {
+      "e1_internal": 1.0,
+      "e2_temporal": 0.4286,
+      "e3b_cross_source": 0.4286
+    },
+    "e2_temporal": {
+      "e1_internal": 0.4286,
+      "e2_temporal": 1.0,
+      "e3b_cross_source": 0.4286
+    },
+    "e3b_cross_source": {
+      "e1_internal": 0.4286,
+      "e2_temporal": 0.4286,
+      "e3b_cross_source": 1.0
+    }
+  },
+  "jaccard_top10": {
+    "e1_internal": {
+      "e1_internal": 1.0,
+      "e2_temporal": 0.5385,
+      "e3b_cross_source": 0.4286
+    },
+    "e2_temporal": {
+      "e1_internal": 0.5385,
+      "e2_temporal": 1.0,
+      "e3b_cross_source": 0.5385
+    },
+    "e3b_cross_source": {
+      "e1_internal": 0.4286,
+      "e2_temporal": 0.5385,
+      "e3b_cross_source": 1.0
+    }
+  },
+  "spearman_rank_correlation": {
+    "e1_internal": {
+      "e1_internal": 1.0,
+      "e2_temporal": 0.595,
+      "e3b_cross_source": 0.2857
+    },
+    "e2_temporal": {
+      "e1_internal": 0.595,
+      "e2_temporal": 1.0,
+      "e3b_cross_source": 0.5337
+    },
+    "e3b_cross_source": {
+      "e1_internal": 0.2857,
+      "e2_temporal": 0.5337,
+      "e3b_cross_source": 1.0
+    }
+  },
+  "top5_features_by_setting": {
+    "e1_internal": [
+      "path_length",
+      "tld_category",
+      "question_count",
+      "slash_count",
+      "host_length"
+    ],
+    "e2_temporal": [
+      "path_length",
+      "tld_category",
+      "query_length",
+      "host_length",
+      "dot_count"
+    ],
+    "e3b_cross_source": [
+      "slash_count",
+      "subdomain_count",
+      "tld_category",
+      "path_length",
+      "dot_count"
+    ]
+  },
+  "top10_features_by_setting": {
+    "e1_internal": [
+      "path_length",
+      "tld_category",
+      "question_count",
+      "slash_count",
+      "host_length",
+      "dot_count",
+      "equals_count",
+      "digit_count",
+      "subdomain_count",
+      "hyphen_count_host"
+    ],
+    "e2_temporal": [
+      "path_length",
+      "tld_category",
+      "query_length",
+      "host_length",
+      "dot_count",
+      "digit_count",
+      "subdomain_count",
+      "digit_ratio",
+      "host_entropy",
+      "slash_count"
+    ],
+    "e3b_cross_source": [
+      "slash_count",
+      "subdomain_count",
+      "tld_category",
+      "path_length",
+      "dot_count",
+      "digit_count",
+      "letter_ratio",
+      "url_length",
+      "host_entropy",
+      "suspicious_keyword_count"
+    ]
+  }
+}
