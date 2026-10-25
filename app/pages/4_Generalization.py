@@ -113,6 +113,84 @@ st.caption(
     "E3b FPR near 1.0 — B→A transfer fails."
 )
 
+# ── Cross-Source Reference & Diagnostics ────────────────────────────────────
+st.subheader("🔬 Cross-Source Transfer & In-Source Reference (XGBoost)")
+
+st.markdown(
+    """
+    To evaluate whether the E3 cross-source failures reflect a failure of generalization or
+    a defective model, we contrast the cross-source test results against both **Source A internal baseline**
+
+    and an **in-source validation reference on Source B** (`b_dev_val`).
+    """
+)
+
+col_ref1, col_ref2, col_ref3, col_ref4 = st.columns(4)
+with col_ref1:
+    st.metric(
+        "Source A Baseline (E1 Test)",
+        "0.9497",
+        help="Internal unseen-domain generalization within PhreshPhish (held-out test)",
+    )
+with col_ref2:
+    st.metric(
+        "Source B In-Source Ref (b_dev_val)",
+        "0.9123",
+        help="Source B-trained model evaluated on Source B validation split (development data)",
+    )
+with col_ref3:
+    st.metric(
+        "Cross-Source A→B (E3a Test)",
+        "0.4732",
+        delta="-0.4765 vs E1",
+        delta_color="inverse",
+        help="PhreshPhish model tested on PhiUSIIL held-out test set",
+    )
+with col_ref4:
+    st.metric(
+        "Cross-Source B→A (E3b Test)",
+        "0.3360",
+        delta="-0.6137 vs E1",
+        delta_color="inverse",
+        help="PhiUSIIL model tested on PhreshPhish temporal test set",
+    )
+
+st.markdown(
+    """
+    **Key Takeaways:**
+    - The Source B model achieves **0.9123 ROC-AUC** on its own source validation split (`b_dev_val`), confirming that it learned valid in-source features and the E3b failure is **not** due to poor model fitting or inverted label conventions.
+    - Note that `b_dev_val` is a **development/validation split**, not a held-out test set; it is reported here as an in-source performance reference.
+    """
+)
+
+# Load development sanity checks if available
+sanity_path = _ROOT / "results" / "tables" / "stage9_cross_source_dev_sanity.csv"
+if sanity_path.exists():
+    st.markdown("**Development-Only Validation Diagnostics (No Held-Out Test Data):**")
+    sanity_df = load_csv(str(sanity_path))
+    disp_sanity = sanity_df.rename(
+        columns={
+            "model_id": "Model",
+            "training_source": "Training Source/Split",
+            "eval_split": "Eval Split",
+            "eval_split_type": "Split Type",
+            "rows": "Rows",
+            "phishing_prevalence": "Prevalence",
+            "roc_auc": "ROC-AUC",
+            "note": "Interpretation",
+        }
+    )
+    st.dataframe(
+        disp_sanity.style.format({"Prevalence": "{:.2%}", "ROC-AUC": "{:.4f}"}),
+        use_container_width=True,
+        hide_index=True,
+    )
+    st.caption(
+        "⚠️ Diagnostic checks evaluated exclusively on development/validation splits (b_dev_val, e2_val). "
+        "These confirm the cross-source transfer failure without accessing any held-out test observations."
+    )
+
+
 # ── Heatmap overview ─────────────────────────────────────────────────────────
 st.subheader("🌡️ Degradation Heatmap (ROC-AUC)")
 heat_df = deg[deg["setting"].isin(SETTING_ORDER)].copy()

@@ -104,13 +104,14 @@ with tab_features:
 
     st.markdown(
         """
-        **Pipeline transformation:** 27 numerical features are scaled with `StandardScaler`.
-        `tld_category` is one-hot encoded into 22 columns (top 20 TLDs + `other` + `none`).
-        Total pipeline input to XGBoost: **49 columns**.
-
-        Scalers and encoders are fit on training data only, inside scikit-learn Pipelines.
+        **Pipeline transformation & Feature Count Resolution:**
+        - **28 raw features** are extracted from the URL string: 27 numerical metrics and 1 categorical feature (`tld_category`).
+        - The preprocessing pipeline applies `StandardScaler` to the 27 numerical features and `OneHotEncoder` to `tld_category` (producing 22 columns: top 20 TLDs + `other` + `none`).
+        - Total transformed input dimension to XGBoost and other models: **49 columns**.
+        - **Strict Metadata Exclusion:** `label`, `registered_domain`, `date`, `url`, and `source_id` are strictly retained as metadata only; they are never passed to the preprocessor or model.
         """
     )
+
 
 # ── Split Protocol ────────────────────────────────────────────────────────────
 with tab_splits:
@@ -129,7 +130,8 @@ with tab_splits:
         - **Validation:** April 2025 – August 2025
         - **Test:** September 2025 – December 2025
         - Boundaries at month edges. Exact and near-duplicates removed across periods.
-        - Domains that appear across periods are **not** removed (temporal ordering is the constraint).
+        - **Domain Recurrence:** Domains that appear across multiple time periods are **explicitly permitted and retained** (chronological time ordering is the operational constraint, mirroring real-world deployment).
+        - **December 2025 Prevalence:** PhreshPhish contains 0 phishing-labelled URLs in December 2025 (prevalence = 0.00%); consequently, ROC-AUC, PR-AUC, and F1 are mathematically undefined (NaN) for that individual month.
 
         ### E3a — Cross-Source A→B
         - Train on E2 train period. Validate on E2 validation period.
@@ -141,7 +143,7 @@ with tab_splits:
         - Train on `B_dev_train` (~70% of B_dev). Validate on `B_dev_val` (~30% of B_dev).
         - Test on E2 test period (Source A).
         - Same primary/sensitivity duplicate-removal variants.
-        - ⚠️ E3b primary test set overlaps E2 test at **~99.99%** — results are not statistically independent.
+        - ⚠️ **Population Overlap:** The E3b primary test set overlaps the E2 test set at **~99.99%**; E3b is not an independent population from E2.
 
         ### Source B Firewall
         - `B_test` was created in Stage 2 and kept strictly held-out.
@@ -189,27 +191,38 @@ with tab_limits:
            certificates, or screenshot signals. This limits recall for phishing URLs that appear lexically
            similar to legitimate domains.
 
-        2. **E3b transfer failure.** All models fail catastrophically when trained on Source B and tested on
-           Source A (E3b), with FPR near 1.0. This reflects severe feature distribution shift between
-           sources (see drift analysis: `path_length` PSI > 1.75, `slash_count` PSI > 1.35 for B→A).
+        2. **E3b transfer failure & Path-Structure Hypothesis.** All models fail catastrophically when trained on
+           Source B and tested on Source A (E3b), with FPR near 1.0. Analysis reveals that Source B benign URLs
+           have virtually zero path length/slashes while Source A benign URLs have non-zero paths; the trees split
+           heavily on path presence. Note that this proposed path-structure explanation is a **well-supported hypothesis**,
+           not proven mathematical causation.
 
         3. **E3 is not a pure source-effect test.** Both source shift and (partial) time shift are
            confounded in E3. Results are labelled "cross-dataset transfer under combined shift."
 
-        4. **E3b ↔ E2 population overlap.** E3b primary/sensitivity test sets are nested subsets of
-           the E2 test population. Their evaluation results are not statistically independent.
+        4. **E3b ↔ E2 population overlap.** E3b primary and sensitivity test sets are nested subsets of
+           the E2 test population (~99.99% overlap). E3b is not an independent evaluation population from E2.
 
-        5. **SHAP baseline dependency.** All local SHAP attributions are contrastive relative to the
+        5. **E2 Domain Recurrence.** E2 enforces strict chronological ordering, but registered domains that appear
+           in multiple time periods are intentionally retained to mirror operational reality.
+
+        6. **December 2025 Prevalence.** PhreshPhish has 0 phishing rows in December 2025; ranking metrics (PR-AUC, ROC-AUC)
+           cannot be calculated for that month.
+
+        7. **Isolation Forest Gated Extension.** Isolation Forest was **not run**; it was an optional gated extension
+           in the project specification that was excluded to keep the focus on the supervised evaluation protocol.
+
+        8. **SHAP baseline dependency.** All local SHAP attributions are contrastive relative to the
            300-row background sample from `e2_train`. Changing the background shifts absolute attribution values.
 
-        6. **PhiUSIIL collection date.** Source B rows are mostly from 2023 with no per-row date,
+        9. **PhiUSIIL collection date.** Source B rows are mostly from 2023 with no per-row date,
            so temporal analysis is not possible on Source B.
 
-        7. **KNN subsample (D4).** KNN training used a stratified 10% subsample. Full-dataset KNN
-           performance may differ.
+        10. **KNN subsample (D4).** KNN training used a stratified 10% subsample. Full-dataset KNN
+            performance may differ.
 
-        8. **Frozen model versions.** Models were serialized under scikit-learn 1.5.2. Loading under
-           a different version may produce `InconsistentVersionWarning`. Results were validated under
-           the project `.venv` environment.
+        11. **Frozen model versions.** Models were serialized under scikit-learn 1.5.2. Loading under
+            a different version may produce `InconsistentVersionWarning`. Results were validated under
+            the project `.venv` environment.
         """
     )

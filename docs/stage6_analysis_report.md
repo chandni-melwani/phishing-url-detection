@@ -136,7 +136,7 @@ Feature stability measures whether the machine learning models rely on the same 
   - E1 vs E2: **0.5385**
   - E2 vs E3b: **0.5385**
   - E1 vs E3b: **0.4286**
-- **Spearman Rank Correlation ($\rho$ across all 26 features):**
+- **Spearman Rank Correlation ($\rho$ across all 28 raw features):**
   - **E1 vs E2 (Temporal):** $\mathbf{\rho = 0.5950}$ — robust rank consistency over time.
   - **E2 vs E3b:** $\mathbf{\rho = 0.5337}$ — moderate alignment across time and sources.
   - **E1 vs E3b (Internal vs Independent Source):** $\mathbf{\rho = 0.2857}$ — marked divergence in feature importance between Source A and Source B.
@@ -145,15 +145,16 @@ Feature stability measures whether the machine learning models rely on the same 
 
 ## 5. Covariate Shift & Distribution Drift (PSI & KS)
 
-Population Stability Index (PSI) and Kolmogorov-Smirnov (KS) two-sample statistics were computed for all 26 URL features across the experimental interfaces (`results/tables/stage6_drift_psi_ks.csv`).
+Population Stability Index (PSI) and Kolmogorov-Smirnov (KS) two-sample statistics were computed for all 28 raw URL features across the experimental interfaces (`results/tables/stage6_drift_psi_ks.csv`). *(Note: An earlier draft erroneously referenced 26 features; the actual underlying calculations evaluate all 28 raw features).*
 
 ### 5.1 Shift Taxonomy & Drift Magnitude
 
 | Setting Comparison | Severe Drift Features ($\text{PSI} \ge 0.25$) | Moderate Drift ($0.10 \le \text{PSI} < 0.25$) | Max PSI Observed | Primary Drivers of Shift |
 |---|---|---|---|---|
-| **Temporal Shift**<br>(`e2_train` vs `e2_test`) | **3 / 26 features (11.5%)** | 0 / 26 features (0%) | 0.4954 (`tld_category`) | `tld_category` (0.495), `path_length` (0.398), `slash_count` (0.370) |
-| **Cross-Source A $\to$ B**<br>(`e2_train` vs `e3a_test_primary`) | **10 / 26 features (38.5%)**| 3 / 26 features (11.5%) | **4.0360** (`path_length`) | `path_length` (4.036), `slash_count` (3.944), `url_length` (2.074), `path_depth` (1.933) |
-| **Cross-Source B $\to$ A**<br>(`b_dev_train` vs `e3b_test_primary`) | **7 / 26 features (26.9%)** | 3 / 26 features (11.5%) | **1.7577** (`path_length`) | `path_length` (1.758), `path_depth` (1.586), `url_length` (1.465), `slash_count` (1.351) |
+| **Temporal Shift**<br>(`e2_train` vs `e2_test`) | **3 / 28 features (10.7%)** | 0 / 28 features (0.0%) | 0.4954 (`tld_category`) | `tld_category` (0.495), `path_length` (0.398), `slash_count` (0.370) |
+| **Cross-Source A $\to$ B**<br>(`e2_train` vs `e3a_test_primary`) | **10 / 28 features (35.7%)**| 3 / 28 features (10.7%) | **4.0360** (`path_length`) | `path_length` (4.036), `slash_count` (3.944), `url_length` (2.074), `path_depth` (1.933) |
+| **Cross-Source B $\to$ A**<br>(`b_dev_train` vs `e3b_test_primary`) | **7 / 28 features (25.0%)** | 3 / 28 features (10.7%) | **1.7577** (`path_length`) | `path_length` (1.758), `path_depth` (1.586), `url_length` (1.465), `slash_count` (1.351) |
+
 
 ---
 

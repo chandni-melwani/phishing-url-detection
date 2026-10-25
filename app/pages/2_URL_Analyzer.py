@@ -52,6 +52,18 @@ st.markdown(
     "no network requests are made."
 )
 
+st.markdown(
+    """
+    <div class="disclaimer-box" style="margin-bottom: 14px;">
+    ℹ️ <strong>Model Scope & Distribution Notice:</strong> The model was trained on PhreshPhish data
+    collected during 2024–2025. Cross-source experiments showed unreliable ranking performance on a different
+    data source, so scores for unusual URLs or URLs unlike the training data may be unreliable.
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+
 # ── Load model artifacts ─────────────────────────────────────────────────────
 with st.spinner("Loading frozen model…"):
     pipeline, threshold, feature_config, explainer, raw_feature_names, raw_to_trans_indices = (

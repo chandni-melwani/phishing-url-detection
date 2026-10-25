@@ -226,6 +226,15 @@ st.subheader("🔍 Error Analysis — Missed Phishing & False Alarms")
 error_data = load_json(str(_ROOT / "results" / "tables" / "stage6_error_analysis.json"))
 err_tab1, err_tab2 = st.tabs(["E2 Temporal Test", "E3 Cross-Source"])
 
+def defang_url(url: str) -> str:
+    """Defang URL for safe display (replaces http/https with hxxp/hxxps and dots with [.])"""
+    if not isinstance(url, str):
+        return str(url)
+    u = url.strip()
+    u = u.replace("https://", "hxxps://").replace("http://", "hxxp://")
+    return u.replace(".", "[.]")
+
+
 def render_errors(setting_key: str, tab):
     with tab:
         setting_data = error_data.get(setting_key, {})
@@ -234,10 +243,12 @@ def render_errors(setting_key: str, tab):
 
         col_fn, col_fp = st.columns(2)
         with col_fn:
-            st.markdown("**❌ Missed Phishing (False Negatives)**")
+            st.markdown("**❌ Missed Phishing (False Negatives) — Defanged**")
             samples = fn_data.get("samples", [])
             if samples:
                 fn_df = pd.DataFrame(samples[:5])
+                if "url" in fn_df.columns:
+                    fn_df["url"] = fn_df["url"].apply(defang_url)
                 disp_cols = [c for c in ["url", "score", "path_length", "tld_category"] if c in fn_df.columns]
                 st.dataframe(fn_df[disp_cols] if disp_cols else fn_df, use_container_width=True, hide_index=True)
                 patterns = fn_data.get("common_patterns", "")
@@ -247,10 +258,12 @@ def render_errors(setting_key: str, tab):
                 st.info("No false-negative samples available.")
 
         with col_fp:
-            st.markdown("**⚠️ False Alarms (False Positives)**")
+            st.markdown("**⚠️ False Alarms (False Positives) — Defanged**")
             samples = fp_data.get("samples", [])
             if samples:
                 fp_df = pd.DataFrame(samples[:5])
+                if "url" in fp_df.columns:
+                    fp_df["url"] = fp_df["url"].apply(defang_url)
                 disp_cols = [c for c in ["url", "score", "path_length", "tld_category"] if c in fp_df.columns]
                 st.dataframe(fp_df[disp_cols] if disp_cols else fp_df, use_container_width=True, hide_index=True)
                 patterns = fp_data.get("common_patterns", "")
@@ -258,6 +271,7 @@ def render_errors(setting_key: str, tab):
                     st.caption(f"Common patterns: {patterns}")
             else:
                 st.info("No false-positive samples available.")
+
 
 e2_key = next((k for k in error_data if "e2" in k.lower()), None)
 e3_key = next((k for k in error_data if "e3" in k.lower()), None)

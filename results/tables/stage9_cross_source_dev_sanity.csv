@@ -1,0 +1,4 @@
+model_id,training_source,eval_split,eval_split_type,rows,phishing_prevalence,roc_auc,note
+e3b_xgboost,Source B b_dev_train,b_dev_val,dev_val,48286,0.4132,0.9123,In-source validation; matches frozen e3b_xgboost_threshold.json (roc_auc=0.9123). Confirms E3b model was correctly trained on Source B.
+e2_xgboost,Source A e2_train,b_dev_val,dev_val,48286,0.4132,0.4666,"Cross-source dev check A->B. Near-random ranking consistent with E3a test ROC-AUC=0.4732. Benign rows score higher than phishing; reflects distributional shift, not label error (label flip would yield ~0.53 not 0.47)."
+e3b_xgboost,Source B b_dev_train,e2_val,dev_val,126491,0.2667,0.5022,Cross-source dev check B->A. Closer to random than E3b test ROC-AUC=0.336; validation and held-out test populations partially differ (E3b test ~=E2 test which differs from e2_val). Dev result consistent in direction with test.

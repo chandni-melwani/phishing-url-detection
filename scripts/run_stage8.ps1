@@ -6,4 +6,4 @@ Write-Host "Starting the Phishing Detection and Research Dashboard."
 Write-Host "Press Ctrl+C to stop."
 Write-Host ""
 
-streamlit run app/Home.py
+streamlit run app/main.py
