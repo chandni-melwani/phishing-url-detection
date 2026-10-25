@@ -1,0 +1,50 @@
+{
+  "logistic_regression": {
+    "experiment": "e2",
+    "threshold": 0.452247,
+    "validation_f1": 0.7105,
+    "validation_pr_auc": 0.7858,
+    "validation_roc_auc": 0.8345,
+    "rule": "maximize_f1_on_val"
+  },
+  "linear_svm": {
+    "experiment": "e2",
+    "threshold": -0.083756,
+    "validation_f1": 0.7079,
+    "validation_pr_auc": 0.784,
+    "validation_roc_auc": 0.8361,
+    "rule": "maximize_f1_on_val"
+  },
+  "knn": {
+    "experiment": "e2",
+    "threshold": 0.45689,
+    "validation_f1": 0.7432,
+    "validation_pr_auc": 0.7777,
+    "validation_roc_auc": 0.8613,
+    "rule": "maximize_f1_on_val"
+  },
+  "decision_tree": {
+    "experiment": "e2",
+    "threshold": 0.3,
+    "validation_f1": 0.7569,
+    "validation_pr_auc": 0.8169,
+    "validation_roc_auc": 0.8715,
+    "rule": "maximize_f1_on_val"
+  },
+  "random_forest": {
+    "experiment": "e2",
+    "threshold": 0.414513,
+    "validation_f1": 0.7823,
+    "validation_pr_auc": 0.8615,
+    "validation_roc_auc": 0.9083,
+    "rule": "maximize_f1_on_val"
+  },
+  "xgboost": {
+    "experiment": "e2",
+    "threshold": 0.394522,
+    "validation_f1": 0.7822,
+    "validation_pr_auc": 0.8577,
+    "validation_roc_auc": 0.8893,
+    "rule": "maximize_f1_on_val"
+  }
+}

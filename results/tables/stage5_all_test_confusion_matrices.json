@@ -1,0 +1,218 @@
+{
+  "e1_internal_test__logistic_regression": {
+    "tp": 20120,
+    "fp": 5520,
+    "tn": 54768,
+    "fn": 4421
+  },
+  "e1_internal_test__linear_svm": {
+    "tp": 19827,
+    "fp": 5524,
+    "tn": 54764,
+    "fn": 4714
+  },
+  "e1_internal_test__knn": {
+    "tp": 20544,
+    "fp": 5064,
+    "tn": 55224,
+    "fn": 3997
+  },
+  "e1_internal_test__decision_tree": {
+    "tp": 20310,
+    "fp": 3508,
+    "tn": 56780,
+    "fn": 4231
+  },
+  "e1_internal_test__random_forest": {
+    "tp": 21153,
+    "fp": 3253,
+    "tn": 57035,
+    "fn": 3388
+  },
+  "e1_internal_test__xgboost": {
+    "tp": 20761,
+    "fp": 2926,
+    "tn": 57362,
+    "fn": 3780
+  },
+  "e2_temporal_test__logistic_regression": {
+    "tp": 66247,
+    "fp": 9973,
+    "tn": 90195,
+    "fn": 12183
+  },
+  "e2_temporal_test__linear_svm": {
+    "tp": 66210,
+    "fp": 10249,
+    "tn": 89919,
+    "fn": 12220
+  },
+  "e2_temporal_test__knn": {
+    "tp": 64870,
+    "fp": 6225,
+    "tn": 93943,
+    "fn": 13560
+  },
+  "e2_temporal_test__decision_tree": {
+    "tp": 66294,
+    "fp": 7150,
+    "tn": 93018,
+    "fn": 12136
+  },
+  "e2_temporal_test__random_forest": {
+    "tp": 65768,
+    "fp": 4937,
+    "tn": 95231,
+    "fn": 12662
+  },
+  "e2_temporal_test__xgboost": {
+    "tp": 68445,
+    "fp": 5260,
+    "tn": 94908,
+    "fn": 9985
+  },
+  "e3a_cross_source_primary__logistic_regression": {
+    "tp": 20649,
+    "fp": 22248,
+    "tn": 18254,
+    "fn": 4887
+  },
+  "e3a_cross_source_primary__linear_svm": {
+    "tp": 20181,
+    "fp": 19567,
+    "tn": 20935,
+    "fn": 5355
+  },
+  "e3a_cross_source_primary__knn": {
+    "tp": 21723,
+    "fp": 29256,
+    "tn": 11246,
+    "fn": 3813
+  },
+  "e3a_cross_source_primary__decision_tree": {
+    "tp": 22437,
+    "fp": 39856,
+    "tn": 646,
+    "fn": 3099
+  },
+  "e3a_cross_source_primary__random_forest": {
+    "tp": 22702,
+    "fp": 40169,
+    "tn": 333,
+    "fn": 2834
+  },
+  "e3a_cross_source_primary__xgboost": {
+    "tp": 22910,
+    "fp": 40048,
+    "tn": 454,
+    "fn": 2626
+  },
+  "e3a_cross_source_sensitivity__logistic_regression": {
+    "tp": 14141,
+    "fp": 20765,
+    "tn": 16002,
+    "fn": 4706
+  },
+  "e3a_cross_source_sensitivity__linear_svm": {
+    "tp": 13655,
+    "fp": 18304,
+    "tn": 18463,
+    "fn": 5192
+  },
+  "e3a_cross_source_sensitivity__knn": {
+    "tp": 15353,
+    "fp": 27062,
+    "tn": 9705,
+    "fn": 3494
+  },
+  "e3a_cross_source_sensitivity__decision_tree": {
+    "tp": 16238,
+    "fp": 36634,
+    "tn": 133,
+    "fn": 2609
+  },
+  "e3a_cross_source_sensitivity__random_forest": {
+    "tp": 16355,
+    "fp": 36760,
+    "tn": 7,
+    "fn": 2492
+  },
+  "e3a_cross_source_sensitivity__xgboost": {
+    "tp": 16551,
+    "fp": 36759,
+    "tn": 8,
+    "fn": 2296
+  },
+  "e3b_cross_source_primary__logistic_regression": {
+    "tp": 74172,
+    "fp": 100168,
+    "tn": 0,
+    "fn": 4256
+  },
+  "e3b_cross_source_primary__linear_svm": {
+    "tp": 74577,
+    "fp": 99897,
+    "tn": 271,
+    "fn": 3851
+  },
+  "e3b_cross_source_primary__knn": {
+    "tp": 68425,
+    "fp": 97181,
+    "tn": 2987,
+    "fn": 10003
+  },
+  "e3b_cross_source_primary__decision_tree": {
+    "tp": 70097,
+    "fp": 100168,
+    "tn": 0,
+    "fn": 8331
+  },
+  "e3b_cross_source_primary__random_forest": {
+    "tp": 70476,
+    "fp": 100168,
+    "tn": 0,
+    "fn": 7952
+  },
+  "e3b_cross_source_primary__xgboost": {
+    "tp": 73807,
+    "fp": 100168,
+    "tn": 0,
+    "fn": 4621
+  },
+  "e3b_cross_source_sensitivity__logistic_regression": {
+    "tp": 49740,
+    "fp": 86140,
+    "tn": 0,
+    "fn": 3981
+  },
+  "e3b_cross_source_sensitivity__linear_svm": {
+    "tp": 49910,
+    "fp": 85944,
+    "tn": 196,
+    "fn": 3811
+  },
+  "e3b_cross_source_sensitivity__knn": {
+    "tp": 44414,
+    "fp": 83490,
+    "tn": 2650,
+    "fn": 9307
+  },
+  "e3b_cross_source_sensitivity__decision_tree": {
+    "tp": 45875,
+    "fp": 86140,
+    "tn": 0,
+    "fn": 7846
+  },
+  "e3b_cross_source_sensitivity__random_forest": {
+    "tp": 45859,
+    "fp": 86140,
+    "tn": 0,
+    "fn": 7862
+  },
+  "e3b_cross_source_sensitivity__xgboost": {
+    "tp": 49388,
+    "fp": 86140,
+    "tn": 0,
+    "fn": 4333
+  }
+}

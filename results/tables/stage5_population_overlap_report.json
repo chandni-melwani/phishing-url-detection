@@ -1,0 +1,10 @@
+{
+  "statement": "E2 test and derived E3b primary/sensitivity test sets are nested populations from the same temporal period of Source A; their evaluation results are not statistically independent.",
+  "e2_test_rows": 178598,
+  "e3b_primary_test_rows": 178596,
+  "e3b_primary_e2_overlap_rows": 178596,
+  "e3b_primary_overlap_pct": 99.9989,
+  "e3b_sensitivity_test_rows": 139861,
+  "e3b_sensitivity_e2_overlap_rows": 139861,
+  "e3b_sensitivity_overlap_pct": 78.3105
+}

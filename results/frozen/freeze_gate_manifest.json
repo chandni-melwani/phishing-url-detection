@@ -1,0 +1,13 @@
+{
+  "status": "FROZEN",
+  "verified_at_utc": "2026-10-24T17:50:29Z",
+  "e1_models_count": 6,
+  "e2_models_count": 6,
+  "e3b_models_count": 6,
+  "threshold_manifests": [
+    "stage4_e1_thresholds.json",
+    "stage5_e2_thresholds.json",
+    "stage5_e3b_thresholds.json",
+    "final_model_selection.json"
+  ]
+}

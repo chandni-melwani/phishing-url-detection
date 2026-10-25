@@ -1,0 +1,34 @@
+{
+  "decision": "D5 Option A",
+  "selected_final_model": "xgboost",
+  "selection_split": "e2_val",
+  "primary_metric": "pr_auc",
+  "max_pr_auc": 0.8615,
+  "tiebreak_tolerance": 0.005,
+  "tied_candidate_models": [
+    "random_forest",
+    "xgboost"
+  ],
+  "winning_metrics": {
+    "experiment": "e2",
+    "model": "xgboost",
+    "threshold": 0.394522,
+    "precision": 0.8513,
+    "recall": 0.7235,
+    "f1": 0.7822,
+    "pr_auc": 0.8577,
+    "roc_auc": 0.8893,
+    "fnr": 0.2765,
+    "fpr": 0.046,
+    "tpr_at_1pct_fpr": 0.5777,
+    "phishing_prevalence": 0.2667,
+    "train_time_s": 4.64,
+    "peak_train_ram_mb": 333.82,
+    "latency_median_ms": 1.7145,
+    "latency_p95_ms": 2.5523,
+    "throughput_urls_per_sec": 271665.3,
+    "model_size_bytes": 671910,
+    "best_params": "{'max_depth': 10, 'learning_rate': 0.1, 'subsample': 0.8}"
+  },
+  "timestamp_utc": "2026-10-24T17:47:54Z"
+}

@@ -1,0 +1,32 @@
+{
+  "experiment_id": "e3b",
+  "model_name": "decision_tree",
+  "frozen_threshold": 0.470588,
+  "validation_metrics": {
+    "threshold": 0.470588,
+    "total_rows": 48286,
+    "phishing_rows": 19951,
+    "benign_rows": 28335,
+    "phishing_prevalence": 0.4132,
+    "precision": 0.9492,
+    "recall": 0.7405,
+    "f1": 0.832,
+    "pr_auc": 0.9082,
+    "roc_auc": 0.9063,
+    "fnr": 0.2595,
+    "fpr": 0.0279,
+    "tpr_at_1pct_fpr": 0.7109,
+    "confusion_matrix": {
+      "tp": 14773,
+      "fp": 790,
+      "tn": 27545,
+      "fn": 5178
+    },
+    "split_name": "b_dev_val",
+    "latency_median_ms": 1.3306,
+    "latency_p95_ms": 2.097,
+    "latency_p99_ms": 2.4682,
+    "throughput_urls_per_sec": 529436.7
+  },
+  "timestamp_utc": "2026-10-24T17:50:02Z"
+}

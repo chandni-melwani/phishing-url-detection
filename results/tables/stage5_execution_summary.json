@@ -1,0 +1,13 @@
+{
+  "stage": 5,
+  "status": "COMPLETED",
+  "total_elapsed_seconds": 1825.09,
+  "peak_heap_mb": 0.0,
+  "os_memory_info": {
+    "rss_mb": 987.04,
+    "peak_rss_mb": 1201.86,
+    "private_commit_mb": 2187.58
+  },
+  "d5_selected_model": "xgboost",
+  "evaluated_test_settings_count": 6
+}

@@ -195,3 +195,46 @@ class TestFirewallAndManifest:
             fpath = Path("data/processed/features") / info["feature_matrix_file"]
             assert fpath.exists()
             assert fpath.stat().st_size == info["file_size_bytes"]
+
+
+class TestStage5Logic:
+    def test_d5_selection_tiebreak_logic(self, tmp_path):
+        from scripts.run_stage5_pipeline import apply_decision_d5
+
+        mock_eval_rows = [
+            {
+                "model": "model_slow",
+                "pr_auc": 0.9400,
+                "latency_p95_ms": 25.0,
+                "model_size_bytes": 1000000,
+            },
+            {
+                "model": "model_fast",
+                "pr_auc": 0.9380,  # Within 0.005 tolerance band
+                "latency_p95_ms": 1.5,
+                "model_size_bytes": 50000,
+            },
+            {
+                "model": "model_low_auc",
+                "pr_auc": 0.9100,  # Outside tolerance band
+                "latency_p95_ms": 0.5,
+                "model_size_bytes": 1000,
+            },
+        ]
+        frozen_dir = tmp_path / "frozen"
+        tables_dir = tmp_path / "tables"
+        frozen_dir.mkdir()
+        tables_dir.mkdir()
+
+        record = apply_decision_d5(mock_eval_rows, frozen_dir, tables_dir)
+        # Winner must be model_fast because it is within 0.005 of 0.9400 and has faster p95 latency
+        assert record["selected_final_model"] == "model_fast"
+        assert set(record["tied_candidate_models"]) == {"model_slow", "model_fast"}
+
+    def test_os_memory_info_structure(self):
+        from scripts.run_stage5_pipeline import get_os_memory_info
+        info = get_os_memory_info()
+        assert "rss_mb" in info
+        assert "peak_rss_mb" in info
+        assert isinstance(info["peak_rss_mb"], (int, float))
+        assert info["peak_rss_mb"] >= 0.0
