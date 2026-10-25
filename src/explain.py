@@ -209,21 +209,43 @@ def explain_prediction(
         val = X_row.iloc[0][feat] if feat in X_row.columns else None
         direction = "increases risk" if contrib > 0 else "decreases risk"
 
-        # Template lookup
+        # Template lookup — pick increase vs decrease key based on SHAP sign.
         feat_template = reasons_map.get(feat, {})
         if contrib > 0:
             reason_text = feat_template.get("increase", f"Elevated {feat} increases model risk score.")
         else:
             reason_text = feat_template.get("decrease", f"Normal or low {feat} decreases model risk score.")
 
+        # For numeric length/count features, produce value-aware reason text so that
+        # the displayed explanation accurately reflects what the actual value conveys.
+        # This prevents misleading text like "Compact path" when path_length=282.
+        _length_count_features = {
+            "path_length", "url_length", "host_length", "query_length",
+            "subdomain_count", "dot_count", "hyphen_count_host",
+            "hyphen_count_total", "slash_count", "digit_count",
+            "longest_digit_run", "path_depth", "query_param_count",
+            "at_count", "question_count", "equals_count",
+            "ampersand_count", "percent_count",
+        }
+        if feat in _length_count_features and val is not None:
+            try:
+                num_val = float(val)
+                feat_display = feat.replace("_", " ")
+                if contrib > 0:
+                    reason_text = f"Observed {feat_display} of {val} increases the model's risk score."
+                else:
+                    reason_text = f"Observed {feat_display} of {val} decreases the model's risk score."
+            except (TypeError, ValueError):
+                pass  # keep template text for non-numeric
+
         if isinstance(val, (np.integer, int)):
             clean_val = int(val)
         elif isinstance(val, (np.floating, float)):
             clean_val = round(float(val), 4)
-        elif pd.isna(val):
+        elif val is not None and pd.isna(val):
             clean_val = None
         else:
-            clean_val = str(val)
+            clean_val = str(val) if val is not None else None
 
         top_reasons.append({
             "feature": feat,
