@@ -3,81 +3,243 @@ explain.py
 ==========
 Per-prediction explanation module (Stage 7).
 
-For tree-based models: SHAP values (TreeExplainer).
-For linear models: coefficient × feature value, with sign indicating direction.
+Explains the frozen final XGBoost model using SHAP (TreeExplainer):
+- Uses a bounded, reproducible 300-row background sample from authorized
+  development training data (e2_train) with fixed seed 42.
+- Operates in the exact output space used by TreeExplainer (raw margin / log-odds),
+  verifying exact additivity against the XGBoost raw margin.
+- Aggregates one-hot encoded categories (e.g. tld_category) back to their parent
+  raw feature, preserving additivity across the 28 raw features.
+- Maps top contributing features to directional, cautious plain-language reason templates
+  from config/features.yaml.
+- Appends the mandatory academic/security disclaimer.
 
-Each explanation returns the top 3-5 contributing features with:
-- Feature name
-- Feature value for this URL
-- Contribution direction (increases / decreases phishing score)
-- Plain-language reason (templated from config/features.yaml)
-
-Wording must make clear that explanations describe what the model used,
-not proof that a site is malicious or safe.
-
-This module is used both in standalone analysis (Stage 7) and in the
-Streamlit dashboard (Stage 8). It makes NO network calls.
+Network-safety contract:
+- Operates purely on inert feature vectors. NEVER makes network requests or DNS calls.
 """
 
 from __future__ import annotations
 
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
+import shap
+import yaml
 from sklearn.pipeline import Pipeline
 
 
-def explain_prediction(
-    pipeline: Pipeline,
-    feature_vector: pd.DataFrame,
-    model_type: str,
-    config: dict[str, Any],
-    top_n: int = 5,
-) -> list[dict[str, Any]]:
-    """Return top-N feature contributions for a single URL prediction.
+DISCLAIMER_TEXT = (
+    "These reasons describe what the machine learning model used to reach its risk score; "
+    "they are an automated ML risk assessment and not forensic proof that a site is malicious or safe."
+)
+
+
+def load_feature_config(config_path: Path | str | None = None) -> dict[str, Any]:
+    """Load feature configuration and plain-language templates from config/features.yaml."""
+    if config_path is None:
+        config_path = Path("config/features.yaml")
+    path = Path(config_path)
+    if not path.exists():
+        raise FileNotFoundError(f"Feature config not found at: {path}")
+    with open(path, "r", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def build_raw_to_transformed_mapping(preprocessor: Any) -> tuple[list[str], dict[str, list[int]]]:
+    """Construct index mapping from transformed one-hot columns back to raw features.
 
     Parameters
     ----------
-    pipeline:
-        Fitted Pipeline (must be the final selected model).
-    feature_vector:
-        Single-row DataFrame of extracted features.
-    model_type:
-        One of 'tree' (SHAP) or 'linear' (coefficient × value).
-    config:
-        Feature configuration for plain-language reason templates.
-    top_n:
-        Number of top contributing features to return.
+    preprocessor:
+        Fitted ColumnTransformer from the model Pipeline.
 
     Returns
     -------
-    list of dicts, each with keys:
-        'feature', 'value', 'contribution', 'direction', 'reason'.
+    tuple of:
+        - raw_feature_names: list of canonical 28 raw feature names in order.
+        - mapping: dict mapping raw feature name -> list of transformed column indices.
     """
-    raise NotImplementedError("Implement in Stage 7")
+    transformed_names = list(preprocessor.get_feature_names_out())
+    mapping = defaultdict(list)
+
+    for idx, col in enumerate(transformed_names):
+        if col.startswith("num__"):
+            raw_name = col[len("num__"):]
+        elif col.startswith("cat__tld_category"):
+            raw_name = "tld_category"
+        else:
+            raw_name = col
+        mapping[raw_name].append(idx)
+
+    # Preserve stable order of raw features
+    raw_feature_names = list(mapping.keys())
+    return raw_feature_names, dict(mapping)
 
 
 def build_shap_explainer(
     pipeline: Pipeline,
     X_background: pd.DataFrame,
-) -> Any:
-    """Build and return a SHAP TreeExplainer for a tree-based pipeline.
+) -> tuple[shap.TreeExplainer, list[str], dict[str, list[int]]]:
+    """Build and return a SHAP TreeExplainer for the fitted tree-based pipeline.
 
     Parameters
     ----------
     pipeline:
-        Fitted tree-based Pipeline.
+        Fitted model Pipeline (e.g. models/e2_xgboost.joblib).
     X_background:
-        Small background sample (benign URLs from training set).
+        Reproducible background sample DataFrame (raw 28 features).
 
     Returns
     -------
-    shap.TreeExplainer instance.
+    tuple of:
+        - explainer: shap.TreeExplainer initialized on preprocessed background.
+        - raw_feature_names: ordered list of 28 raw features.
+        - raw_to_trans_indices: column index mapping.
     """
-    raise NotImplementedError("Implement in Stage 7")
+    preprocessor = pipeline.named_steps["preprocessor"]
+    classifier = pipeline.named_steps["classifier"]
+
+    # Transform background sample using fitted preprocessor
+    feature_cols = [c for c in X_background.columns if c not in ("label", "registered_domain")]
+    X_bg_features = X_background[feature_cols]
+    Xt_background = preprocessor.transform(X_bg_features)
+
+    # Initialize TreeExplainer in raw margin space
+    explainer = shap.TreeExplainer(classifier, data=Xt_background)
+    raw_feature_names, raw_to_trans_indices = build_raw_to_transformed_mapping(preprocessor)
+
+    return explainer, raw_feature_names, raw_to_trans_indices
 
 
-if __name__ == "__main__":
-    pass
+def aggregate_feature_contributions(
+    shap_values_row: np.ndarray,
+    raw_feature_names: list[str],
+    raw_to_trans_indices: dict[str, list[int]],
+) -> dict[str, float]:
+    """Aggregate transformed SHAP values back to the 28 raw feature names.
+
+    Preserves exact sum: sum(raw_attributions) == sum(transformed_attributions).
+    """
+    raw_contributions: dict[str, float] = {}
+    for feat in raw_feature_names:
+        indices = raw_to_trans_indices[feat]
+        raw_contributions[feat] = float(np.sum(shap_values_row[indices]))
+    return raw_contributions
+
+
+def explain_prediction(
+    pipeline: Pipeline,
+    explainer: shap.TreeExplainer,
+    feature_vector: pd.DataFrame,
+    raw_feature_names: list[str],
+    raw_to_trans_indices: dict[str, list[int]],
+    feature_config: dict[str, Any] | None = None,
+    top_n: int = 5,
+) -> dict[str, Any]:
+    """Return top-N feature contributions for a single URL prediction.
+
+    Parameters
+    ----------
+    pipeline:
+        Fitted final model Pipeline.
+    explainer:
+        Fitted shap.TreeExplainer instance.
+    feature_vector:
+        Single-row DataFrame with the raw 28 features.
+    raw_feature_names:
+        Ordered list of raw features.
+    raw_to_trans_indices:
+        Column index mapping.
+    feature_config:
+        Optional loaded config/features.yaml with reason templates.
+    top_n:
+        Number of top contributing features to return (default 5).
+
+    Returns
+    -------
+    dict with prediction score, base value, additivity check, and top-N reasons.
+    """
+    if feature_config is None:
+        feature_config = load_feature_config()
+
+    preprocessor = pipeline.named_steps["preprocessor"]
+    classifier = pipeline.named_steps["classifier"]
+
+    # Filter to raw feature columns
+    feature_cols = [c for c in raw_feature_names if c in feature_vector.columns]
+    X_row = feature_vector[feature_cols].iloc[[0]]
+
+    # Transform through pipeline preprocessor
+    Xt = preprocessor.transform(X_row)
+
+    # Compute model outputs in raw margin (log-odds) and probability spaces
+    raw_margin = float(classifier.predict(Xt, output_margin=True)[0])
+    prob = float(pipeline.predict_proba(X_row)[0, 1])
+
+    # Compute SHAP values
+    sv = explainer(Xt)
+    sv_row = sv.values[0]
+    base_value = float(explainer.expected_value)
+
+    # Aggregate transformed columns back to raw features
+    raw_contributions = aggregate_feature_contributions(
+        sv_row, raw_feature_names, raw_to_trans_indices
+    )
+
+    # Verify additivity in raw margin space: sum(contributions) + base_value == raw_margin
+    sum_contributions = sum(raw_contributions.values())
+    additivity_error = abs((base_value + sum_contributions) - raw_margin)
+
+    # Sort features by absolute contribution magnitude descending
+    sorted_features = sorted(
+        raw_contributions.items(),
+        key=lambda item: abs(item[1]),
+        reverse=True,
+    )
+
+    templates = feature_config.get("plain_language_templates", {})
+    reasons_map = templates.get("reasons", {})
+    disclaimer = templates.get("disclaimer", DISCLAIMER_TEXT)
+
+    top_reasons = []
+    for feat, contrib in sorted_features[:top_n]:
+        val = X_row.iloc[0][feat] if feat in X_row.columns else None
+        direction = "increases risk" if contrib > 0 else "decreases risk"
+
+        # Template lookup
+        feat_template = reasons_map.get(feat, {})
+        if contrib > 0:
+            reason_text = feat_template.get("increase", f"Elevated {feat} increases model risk score.")
+        else:
+            reason_text = feat_template.get("decrease", f"Normal or low {feat} decreases model risk score.")
+
+        if isinstance(val, (np.integer, int)):
+            clean_val = int(val)
+        elif isinstance(val, (np.floating, float)):
+            clean_val = round(float(val), 4)
+        elif pd.isna(val):
+            clean_val = None
+        else:
+            clean_val = str(val)
+
+        top_reasons.append({
+            "feature": feat,
+            "value": clean_val,
+            "contribution": round(contrib, 4),
+            "direction": direction,
+            "reason": reason_text,
+        })
+
+    return {
+        "output_space": "raw_margin (log-odds)",
+        "base_value": round(base_value, 4),
+        "raw_margin": round(raw_margin, 4),
+        "probability": round(prob, 4),
+        "additivity_verified": bool(additivity_error < 1e-4),
+        "additivity_error": round(additivity_error, 7),
+        "top_contributions": top_reasons,
+        "disclaimer": disclaimer,
+    }

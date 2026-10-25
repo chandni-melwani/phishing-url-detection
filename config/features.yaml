@@ -54,3 +54,95 @@ suspicious_keywords:
   - signin
   - bank
   - confirm
+
+
+# Plain-language explanation templates for SHAP local attributions (Stage 7).
+# Explanations describe what the model used, not proof that a site is malicious.
+plain_language_templates:
+  disclaimer: "These reasons describe what the machine learning model used to reach its risk score; they are an automated ML risk assessment and not forensic proof that a site is malicious or safe."
+  reasons:
+    path_length:
+      increase: "Extended URL path length increases model risk score."
+      decrease: "Compact or typical URL path length decreases model risk score."
+    host_length:
+      increase: "Unusually long hostname increases model risk score."
+      decrease: "Standard hostname length decreases model risk score."
+    url_length:
+      increase: "Overall lengthy URL structure increases model risk score."
+      decrease: "Standard URL length decreases model risk score."
+    query_length:
+      increase: "Extended query string length increases model risk score."
+      decrease: "Absence or standard length of query string decreases model risk score."
+    subdomain_count:
+      increase: "Higher number of subdomains increases model risk score."
+      decrease: "Simple domain hierarchy (few subdomains) decreases model risk score."
+    dot_count:
+      increase: "Multiple dots across the URL increase model risk score."
+      decrease: "Standard dot count decreases model risk score."
+    hyphen_count_host:
+      increase: "Hyphens in hostname increase model risk score."
+      decrease: "Absence of hyphens in hostname decreases model risk score."
+    hyphen_count_total:
+      increase: "Multiple hyphens throughout URL increase model risk score."
+      decrease: "Low hyphen count decreases model risk score."
+    host_is_ip:
+      increase: "Raw IP address used as hostname increases model risk score."
+      decrease: "Standard registered domain name decreases model risk score."
+    punycode_present:
+      increase: "Punycode (internationalized domain) prefix increases model risk score."
+      decrease: "Standard ASCII domain representation decreases model risk score."
+    has_port:
+      increase: "Explicit non-standard port in URL increases model risk score."
+      decrease: "Standard web port usage decreases model risk score."
+    tld_category:
+      increase: "Top-level domain category associated with elevated risk increases score."
+      decrease: "Established, common top-level domain decreases model risk score."
+    host_entropy:
+      increase: "High character randomness (entropy) in hostname increases model risk score."
+      decrease: "Natural, low-entropy hostname character distribution decreases model risk score."
+    at_count:
+      increase: "Presence of '@' character increases model risk score."
+      decrease: "Absence of '@' character decreases model risk score."
+    question_count:
+      increase: "Presence of query delimiter '?' increases model risk score."
+      decrease: "Absence of query string decreases model risk score."
+    equals_count:
+      increase: "Multiple parameter assignments '=' increase model risk score."
+      decrease: "Low parameter count decreases model risk score."
+    ampersand_count:
+      increase: "Multiple parameter separators '&' increase model risk score."
+      decrease: "Low parameter separator count decreases model risk score."
+    percent_count:
+      increase: "URL encoding sequences '%xx' increase model risk score."
+      decrease: "Absence of percentage encoding decreases model risk score."
+    slash_count:
+      increase: "Higher slash count increases model risk score."
+      decrease: "Standard slash count aligns with benign baselines and decreases model risk score."
+    digit_count:
+      increase: "Elevated digit count increases model risk score."
+      decrease: "Low digit count decreases model risk score."
+    digit_ratio:
+      increase: "Higher proportion of numeric digits increases model risk score."
+      decrease: "Predominantly alphabetic content decreases model risk score."
+    letter_ratio:
+      increase: "Unusual letter ratio increases model risk score."
+      decrease: "Standard letter ratio decreases model risk score."
+    longest_digit_run:
+      increase: "Long consecutive digit sequence increases model risk score."
+      decrease: "Absence of long numeric sequences decreases model risk score."
+    path_depth:
+      increase: "Deep directory path hierarchy increases model risk score."
+      decrease: "Shallow path hierarchy decreases model risk score."
+    query_param_count:
+      increase: "Higher query parameter count increases model risk score."
+      decrease: "Few or no query parameters decrease model risk score."
+    double_slash_path:
+      increase: "Double slash '//' inside path increases model risk score."
+      decrease: "Clean path structure without double slashes decreases model risk score."
+    is_url_shortener:
+      increase: "Known URL shortening service domain increases model risk score."
+      decrease: "Direct (unshortened) destination domain decreases model risk score."
+    suspicious_keyword_count:
+      increase: "Presence of targeted security/account keywords increases model risk score."
+      decrease: "Absence of suspicious keywords decreases model risk score."
+

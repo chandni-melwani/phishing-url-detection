@@ -1,0 +1,13 @@
+{
+  "stage": 7,
+  "status": "COMPLETED",
+  "final_model": "xgboost",
+  "model_file": "models\\e2_xgboost.joblib",
+  "decision_threshold": 0.394522,
+  "feature_count_raw": 28,
+  "feature_count_transformed": 49,
+  "background_sample_rows": 300,
+  "global_importance_samples": 2000,
+  "max_additivity_error": 3.2705674968269705e-06,
+  "elapsed_seconds": 33.17
+}
