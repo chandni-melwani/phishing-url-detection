@@ -48,7 +48,45 @@ def load_feature_config(config_path: Path | str | None = None) -> dict[str, Any]
         return yaml.safe_load(f)
 
 
+def load_shap_background_sample(base_dir: Path | str | None = None) -> pd.DataFrame:
+    """Load the reproducible SHAP background sample with Parquet/CSV fallback.
+
+    Checks:
+    1. results/tables/shap_background_sample.parquet (local high-efficiency cache)
+    2. results/tables/shap_background_sample.csv (tracked repository format)
+
+    Parameters
+    ----------
+    base_dir:
+        Optional root directory. Defaults to current directory.
+
+    Returns
+    -------
+    pd.DataFrame:
+        Background sample with 28 raw URL feature columns.
+
+    Raises
+    ------
+    FileNotFoundError:
+        If neither .parquet nor .csv exists.
+    """
+    root = Path(base_dir) if base_dir is not None else Path(".")
+    parquet_path = root / "results" / "tables" / "shap_background_sample.parquet"
+    if parquet_path.exists():
+        return pd.read_parquet(parquet_path)
+
+    csv_path = root / "results" / "tables" / "shap_background_sample.csv"
+    if csv_path.exists():
+        return pd.read_csv(csv_path)
+
+    raise FileNotFoundError(
+        f"SHAP background sample not found in {root / 'results' / 'tables'} "
+        "(neither shap_background_sample.parquet nor shap_background_sample.csv exists)."
+    )
+
+
 def build_raw_to_transformed_mapping(preprocessor: Any) -> tuple[list[str], dict[str, list[int]]]:
+
     """Construct index mapping from transformed one-hot columns back to raw features.
 
     Parameters

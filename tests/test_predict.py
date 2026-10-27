@@ -34,13 +34,14 @@ def feature_config():
 
 @pytest.fixture(scope="module")
 def shap_components(loaded_pipeline):
-    bg_path = Path("results/tables/shap_background_sample.parquet")
-    if not bg_path.exists():
+    from src.explain import build_shap_explainer, load_shap_background_sample
+    try:
+        bg_df = load_shap_background_sample()
+    except FileNotFoundError:
         pytest.skip("SHAP background sample not found")
-    from src.explain import build_shap_explainer
-    bg_df = pd.read_parquet(bg_path)
     explainer, raw_names, mapping = build_shap_explainer(loaded_pipeline, bg_df)
     return explainer, raw_names, mapping
+
 
 
 class TestPredictModule:

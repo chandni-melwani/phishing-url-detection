@@ -169,6 +169,7 @@ All evaluation metrics, degradation tables, and visual figures in the dashboard 
 - **Monthly Temporal Decay:** [`results/tables/stage6_monthly_decay.csv`](results/tables/stage6_monthly_decay.csv)
 - **Covariate Drift (PSI & KS):** [`results/tables/stage6_drift_psi_ks.csv`](results/tables/stage6_drift_psi_ks.csv)
 - **Cross-Source Dev Sanity Checks:** [`results/tables/stage9_cross_source_dev_sanity.csv`](results/tables/stage9_cross_source_dev_sanity.csv)
+- **SHAP Background Sample (Tracked):** [`results/tables/shap_background_sample.csv`](results/tables/shap_background_sample.csv) (300 rows × 28 derived features; provides reproducible background for local TreeExplainer and full dashboard explainability in clean checkouts)
 - **Final Model Selection & Thresholds:** [`results/frozen/final_model_selection.json`](results/frozen/final_model_selection.json) (`0.394522` threshold for XGBoost)
 - **Frozen Model Binaries:** [`models/e2_xgboost.joblib`](models/e2_xgboost.joblib), [`models/e1_xgboost.joblib`](models/e1_xgboost.joblib), etc.
 
@@ -177,11 +178,13 @@ All evaluation metrics, degradation tables, and visual figures in the dashboard 
 ## 9. Data Exclusions & Full Pipeline Reproduction
 
 ### Excluded from Git (`.gitignore`)
-In accordance with repository size limits and dataset redistribution rules, the following items are excluded from Git:
+In accordance with repository size limits and dataset redistribution rules, large binary data artifacts are excluded from Git:
 - `data/raw/` (Raw downloaded Parquet/CSV files)
 - `data/processed/` (Cleaned parquet files and held-out test splits `held_out_*.parquet`)
 - `data/processed/features/` (Precomputed `.parquet` feature matrices)
+- `*.parquet` (Local Parquet binary files; lightweight derived tables like `shap_background_sample.csv` are tracked in CSV format)
 - `.venv/` (Local virtual environment)
+
 
 ### Pipeline Reproduction Commands
 To rerun any stage from raw data (requires downloading datasets into `data/raw/`):

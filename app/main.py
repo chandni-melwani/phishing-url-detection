@@ -103,15 +103,17 @@ def load_model_and_explainer():
         thresh_data = json.load(f)
     threshold = float(thresh_data.get("frozen_threshold", thresh_data.get("threshold", 0.394522)))
 
-    # SHAP background — use results/tables copy (not .gitignored models/ copy)
-    bg_path = _ROOT / "results" / "tables" / "shap_background_sample.parquet"
-    if not bg_path.exists():
+    # SHAP background — load via helper (prefers .parquet cache, falls back to tracked .csv)
+    from src.explain import build_shap_explainer, load_shap_background_sample
+
+    try:
+        bg_df = load_shap_background_sample(_ROOT)
+    except FileNotFoundError:
         return pipeline, threshold, feature_config, None, None, None
 
-    from src.explain import build_shap_explainer
-    bg_df = pd.read_parquet(bg_path)
     explainer, raw_feature_names, raw_to_trans_indices = build_shap_explainer(pipeline, bg_df)
     return pipeline, threshold, feature_config, explainer, raw_feature_names, raw_to_trans_indices
+
 
 
 # ── Overview page ────────────────────────────────────────────────────────────

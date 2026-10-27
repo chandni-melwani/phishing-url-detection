@@ -23,6 +23,7 @@ from src.explain import (
     build_shap_explainer,
     explain_prediction,
     load_feature_config,
+    load_shap_background_sample,
 )
 
 
@@ -36,12 +37,16 @@ def loaded_pipeline():
 
 @pytest.fixture(scope="module")
 def background_sample():
-    feat_path = Path("data/processed/features/e2_train_features.parquet")
-    if not feat_path.exists():
-        pytest.skip(f"Training features not found at {feat_path}")
-    df = pd.read_parquet(feat_path)
-    feature_cols = [c for c in df.columns if c not in ("label", "registered_domain")]
-    return df[feature_cols].sample(n=50, random_state=42).reset_index(drop=True)
+    try:
+        return load_shap_background_sample()
+    except FileNotFoundError:
+        feat_path = Path("data/processed/features/e2_train_features.parquet")
+        if not feat_path.exists():
+            pytest.skip("Neither shap_background_sample nor e2_train_features found")
+        df = pd.read_parquet(feat_path)
+        feature_cols = [c for c in df.columns if c not in ("label", "registered_domain")]
+        return df[feature_cols].sample(n=50, random_state=42).reset_index(drop=True)
+
 
 
 class TestExplainabilityPipeline:
@@ -131,3 +136,52 @@ class TestExplainabilityPipeline:
             # Check that reason is non-empty and cautionary
             assert len(item["reason"]) > 10
             assert "proof" not in item["reason"].lower()
+
+    def test_load_shap_background_sample_csv(self):
+        csv_path = Path("results/tables/shap_background_sample.csv")
+        assert csv_path.exists(), "shap_background_sample.csv must exist"
+        df = pd.read_csv(csv_path)
+        assert len(df) == 300, f"Expected 300 rows, got {len(df)}"
+        assert len(df.columns) == 28, f"Expected 28 raw features, got {len(df.columns)}"
+        assert "tld_category" in df.columns
+        for forbidden in ("url", "label", "registered_domain", "date", "source_id"):
+            assert forbidden not in df.columns
+
+    def test_csv_fallback_when_parquet_missing(self, tmp_path):
+        # Create a mock directory with ONLY the CSV background sample
+        tables_dir = tmp_path / "results" / "tables"
+        tables_dir.mkdir(parents=True)
+        csv_source = Path("results/tables/shap_background_sample.csv")
+        csv_target = tables_dir / "shap_background_sample.csv"
+        csv_target.write_bytes(csv_source.read_bytes())
+
+        # Verify load_shap_background_sample successfully loads the CSV
+        loaded = load_shap_background_sample(tmp_path)
+        assert isinstance(loaded, pd.DataFrame)
+        assert len(loaded) == 300
+        assert len(loaded.columns) == 28
+
+    def test_local_explanation_from_csv_background(self, loaded_pipeline):
+        csv_path = Path("results/tables/shap_background_sample.csv")
+        if not csv_path.exists():
+            pytest.skip("shap_background_sample.csv not found")
+        df_csv = pd.read_csv(csv_path)
+        explainer, raw_names, mapping = build_shap_explainer(loaded_pipeline, df_csv)
+        assert explainer is not None
+
+        config = load_feature_config()
+        row = df_csv.iloc[[0]]
+        explanation = explain_prediction(
+            pipeline=loaded_pipeline,
+            explainer=explainer,
+            feature_vector=row,
+            raw_feature_names=raw_names,
+            raw_to_trans_indices=mapping,
+            feature_config=config,
+            top_n=5,
+        )
+
+        assert explanation["additivity_verified"] is True
+        assert explanation["additivity_error"] < 1e-4
+        assert len(explanation["top_contributions"]) == 5
+        assert explanation["disclaimer"] == DISCLAIMER_TEXT
